@@ -1,3 +1,10 @@
+import heroAiImg from '../assets/images/hero_hyderabad_luxury_plots_1796926068962.jpg';
+import clubhouseAiImg from '../assets/images/clubhouse_luxury_avenue_1796926070142.jpg';
+import corridorAiImg from '../assets/images/corridor_future_city_1796926070129.jpg';
+import villaAiImg from '../assets/images/blog_investment_lifestyle_1796926072421.jpg';
+import twilightPromenadeAiImg from '../assets/images/luxury_twilight_promenade_1796927759960.jpg';
+import vipLoungeAiImg from '../assets/images/luxury_interior_lounge_1796927760730.jpg';
+
 export type ApprovalAuthority = 'HMDA' | 'DTCP' | 'FCDA';
 
 export interface PriceExtraCharge {
@@ -34,12 +41,12 @@ export interface ProjectVenture {
 
 export const BRAND_ASSETS = {
   logo: '/assets/aistudio/IMG-20261210-WA0005_22e86fee.jpg',
-  heroAi: '/src/assets/images/hero_hyderabad_luxury_plots_1796926068962.jpg',
-  clubhouseAi: '/src/assets/images/clubhouse_luxury_avenue_1796926070142.jpg',
-  corridorAi: '/src/assets/images/corridor_future_city_1796926070129.jpg',
-  villaAi: '/src/assets/images/blog_investment_lifestyle_1796926072421.jpg',
-  twilightPromenadeAi: '/src/assets/images/luxury_twilight_promenade_1796927759960.jpg',
-  vipLoungeAi: '/src/assets/images/luxury_interior_lounge_1796927760730.jpg',
+  heroAi: heroAiImg,
+  clubhouseAi: clubhouseAiImg,
+  corridorAi: corridorAiImg,
+  villaAi: villaAiImg,
+  twilightPromenadeAi: twilightPromenadeAiImg,
+  vipLoungeAi: vipLoungeAiImg,
   sgdGrandArch: '/assets/aistudio/IMG-20261210-WA0076_adf80f3c.jpg',
   eliteCountyArch: '/assets/aistudio/IMG-20261210-WA0065_0b7621f5.jpg',
   siteCcRoad1: '/assets/aistudio/IMG-20261210-WA0050_d9945338.jpg',

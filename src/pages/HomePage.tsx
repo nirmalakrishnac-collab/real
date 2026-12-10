@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, MapPin, FileText, ShieldCheck, Landmark, Check } from 'lucide-react';
 import {
@@ -21,6 +21,21 @@ interface HomePageProps {
   prefill?: PrefillInquiry;
 }
 
+const HERO_SLIDES = [
+  {
+    src: BRAND_ASSETS.heroAi,
+    alt: 'Golden hour aerial view of luxury gated community open plots in Hyderabad',
+  },
+  {
+    src: BRAND_ASSETS.sgdGrandArch,
+    alt: 'SGD Prime Properties grand entrance archway for HMDA approved plots in Adibatla',
+  },
+  {
+    src: BRAND_ASSETS.twilightPromenadeAi,
+    alt: 'Twilight palm-lined luxury villa promenade near ORR Exit 12 Hyderabad',
+  },
+];
+
 export function HomePage({
   onNavigate,
   onInspectProject,
@@ -28,20 +43,46 @@ export function HomePage({
   onOpenArticle,
   prefill,
 }: HomePageProps) {
+  const [activeHeroIdx, setActiveHeroIdx] = useState(0);
+
+  // Smoothly cycle all 3 preloaded widescreen hero scenes every 10 seconds
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setActiveHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 10000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <div className="bg-[#0B1F42] text-white">
-      {/* BAND 1: FULL-BLEED CINEMATIC IMPERIAL SAPPHIRE & GOLDEN HOUR HERO */}
+      {/* BAND 1: FULL-BLEED CINEMATIC IMPERIAL SAPPHIRE & GOLDEN HOUR HERO (3-IMAGE 10s CROSSFADE) */}
       <section className="relative min-h-[76vh] sm:min-h-[84vh] flex flex-col justify-between overflow-hidden bg-[#0B1F42]">
-        <div className="absolute inset-0">
-          <SmartImage
-            src={BRAND_ASSETS.heroAi}
-            alt="Golden hour aerial view of luxury gated community open plots in Hyderabad"
-            priority
-            containerClassName="w-full h-full"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1D3E]/90 via-[#102A58]/68 to-[#0B1F42]/22" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F42]/92 via-transparent to-[#0A1D3E]/30" />
+        <div className="absolute inset-0 bg-[#0B1F42]">
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === activeHeroIdx;
+            return (
+              <img
+                key={slide.src}
+                src={slide.src}
+                alt={slide.alt}
+                loading="eager"
+                decoding="async"
+                fetchPriority={idx === 0 ? 'high' : 'auto'}
+                referrerPolicy="no-referrer"
+                aria-hidden={!isActive}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out will-change-[opacity] ${
+                  isActive ? 'opacity-100 z-[1]' : 'opacity-0 z-0'
+                }`}
+              />
+            );
+          })}
+          <div className="absolute inset-0 z-[2] bg-gradient-to-r from-[#0A1D3E]/90 via-[#102A58]/68 to-[#0B1F42]/24 pointer-events-none" />
+          <div className="absolute inset-0 z-[2] bg-gradient-to-t from-[#0B1F42]/92 via-transparent to-[#0A1D3E]/30 pointer-events-none" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 sm:pt-22 pb-12 sm:pb-16 flex-1 flex flex-col justify-center">
