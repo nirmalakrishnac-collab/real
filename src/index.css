@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-sapphire-950: #081833;
+  --color-sapphire-900: #0B1F42;
+  --color-sapphire-800: #122E60;
+  --color-sapphire-700: #1B4284;
+  --color-champagne-600: #9C7228;
+  --color-champagne-500: #C89B3C;
+  --color-champagne-400: #E5C170;
+  --color-champagne-300: #F4DFAA;
+  --color-pearl-50: #FDFBF6;
+  --color-pearl-100: #F5EFE2;
+  --color-pearl-200: #E6DCC7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #0B1F42;
+    color: #FFFFFF;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #C89B3C;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+}
+
+/* Luminous Imperial Royal Sapphire luxury canvas with warm champagne-gold & royal cobalt sheen */
+.luxury-sapphire-band {
+  background-color: #0B1F42;
+  background-image:
+    radial-gradient(ellipse 85% 48% at 50% 0%, rgba(229, 193, 112, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 85% 55%, rgba(36, 92, 190, 0.18) 0%, transparent 68%),
+    linear-gradient(180deg, #0B1F42 0%, #132F62 50%, #0D234A 100%);
+}
+
+/* Warm Champagne-Ivory & Alabaster Silk luxury light canvas */
+.luxury-pearl-band {
+  background-color: #FDFBF6;
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% 0%, rgba(212, 168, 75, 0.1) 0%, transparent 65%),
+    linear-gradient(180deg, #FDFBF6 0%, #F5EFE2 55%, #FCF9F2 100%);
+}
+
+/* Luminous metallic champagne-gold light-sweep button effect */
+.gold-sheen-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(105deg, #BA892C 0%, #E3BC69 45%, #F4DFAA 56%, #CA9C3B 100%);
+}
+
+.gold-sheen-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .gold-sheen-btn:hover::after {
+    transform: translateX(120%) skewX(-18deg);
+  }
+}
+
+/* Rich Imperial Sapphire velvet card with crisp champagne-gold hairline */
+.sapphire-card {
+  background: linear-gradient(155deg, rgba(22, 54, 110, 0.86) 0%, rgba(11, 31, 66, 0.96) 100%);
+  border: 1px solid rgba(235, 199, 122, 0.28);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .sapphire-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(244, 223, 170, 0.68);
+    box-shadow: 0 22px 54px rgba(5, 14, 34, 0.48), 0 0 32px rgba(212, 168, 75, 0.14);
+  }
+}
+
+/* Bright architectural Ivory-White gallery card for Champagne-Pearl sections */
+.pearl-card {
+  background: #FFFFFF;
+  border: 1px solid #E6DCC7;
+  box-shadow: 0 12px 36px rgba(11, 31, 66, 0.07);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+  .pearl-card:hover {
+    transform: translateY(-4px);
+    border-color: #C89B3C;
+    box-shadow: 0 20px 48px rgba(11, 31, 66, 0.13);
+  }
+}
+
+/* Refined gold-tinted sapphire shimmer skeleton for smooth image loading */
+@keyframes luxuryShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.luxury-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #132D5C;
+}
+
+.luxury-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 223, 170, 0.2) 50%,
+    transparent 100%
+  );
+  animation: luxuryShimmer 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes archProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.arch-progress-bar {
+  animation: archProgress 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-shimmer::after,
+  .arch-progress-bar,
+  .gold-sheen-btn::after {
+    animation: none;
+    transition: none;
+  }
+  .sapphire-card:hover,
+  .pearl-card:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
