@@ -247,13 +247,13 @@ export function BlogPage({
                 {relatedProjects.map((project) => (
                   <div
                     key={project.id}
-                    className="pb-4 border-b border-[#DFB96E]/15 last:border-0 last:pb-0 space-y-2"
+                    className="pb-4 border-b border-[#DFB96E]/20 last:border-0 last:pb-0 space-y-2"
                   >
                     <div className="flex items-baseline justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => onInspectProject(project)}
-                        className="font-display text-base font-semibold text-white hover:text-[#F1D99F] text-left cursor-pointer"
+                        className="font-display text-base font-semibold text-white hover:text-[#F1D99F] text-left cursor-pointer transition-colors"
                       >
                         {project.name}
                       </button>
@@ -272,7 +272,7 @@ export function BlogPage({
                           `Read blog guide "${activeArticle.title}". Requesting ${project.name} layout map and site visit.`
                         )
                       }
-                      className="text-xs font-bold text-[#F1D99F] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-bold text-[#F1D99F] hover:text-white inline-flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       Request Layout Map
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -305,7 +305,7 @@ export function BlogPage({
   return (
     <div className="luxury-sapphire-band text-white">
       {/* Royal Sapphire Editorial Masthead */}
-      <section className="relative overflow-hidden border-b border-[#DFB96E]/20">
+      <section className="relative overflow-hidden border-b border-[#DFB96E]/25">
         <div className="absolute inset-0">
           <SmartImage
             src={BRAND_ASSETS.villaAi}
@@ -314,17 +314,17 @@ export function BlogPage({
             containerClassName="w-full h-full"
             className="w-full h-full object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061126] via-[#0A1B3B]/88 to-[#07142B]/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061126] via-[#0A1B3B]/88 to-[#07142B]/55" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-5">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 space-y-4">
           <div className="text-xs font-bold tracking-wider text-[#F1D99F]">
             SGD Real Estate Journal · Hyderabad Market Intelligence
           </div>
-          <h1 className="font-display text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.08] text-white max-w-4xl">
+          <h1 className="font-display text-[clamp(2.2rem,4vw,3.5rem)] font-semibold leading-[1.08] text-white max-w-4xl">
             Hyderabad Open Plots Market Insights &amp; RERA Buyer Guides
           </h1>
-          <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
+          <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
             Research briefings on{' '}
             <strong className="font-bold text-white">open plots in Hyderabad</strong>,{' '}
             <strong className="font-bold text-white">HMDA approved plots in Adibatla</strong>,{' '}
@@ -334,12 +334,12 @@ export function BlogPage({
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
         {/* Category Tabs */}
         <div
           role="tablist"
           aria-label="Filter real estate guides by topic"
-          className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#0C2147]/90 border border-[#DFB96E]/25 rounded-lg w-fit"
+          className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#0A1B3B]/90 border border-[#DFB96E]/25 rounded-xl w-fit"
         >
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
@@ -350,10 +350,10 @@ export function BlogPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 text-xs font-bold rounded-md transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'gold-sheen-btn text-[#07142B] shadow-sm'
-                    : 'text-slate-200 hover:text-[#F1D99F]'
+                    ? 'gold-sheen-btn text-[#07142B]'
+                    : 'text-slate-300 hover:text-[#F1D99F]'
                 }`}
               >
                 {cat}
@@ -379,7 +379,7 @@ export function BlogPage({
             role="button"
             className="group sapphire-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch cursor-pointer text-left"
           >
-            <div className="lg:col-span-6 min-h-[300px] overflow-hidden">
+            <div className="lg:col-span-6 min-h-[280px] overflow-hidden">
               <SmartImage
                 src={leadArticle.coverImage}
                 alt={leadArticle.coverAlt}
@@ -388,7 +388,7 @@ export function BlogPage({
                 className="lg:h-full group-hover:scale-[1.03] transition-transform duration-700 ease-out"
               />
             </div>
-            <div className="lg:col-span-6 p-7 sm:p-11 flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="text-xs text-slate-300">
                   <span className="font-bold text-[#F1D99F]">{leadArticle.category}</span>
@@ -400,12 +400,12 @@ export function BlogPage({
                 <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white group-hover:text-[#F1D99F] transition-colors leading-tight">
                   {leadArticle.title}
                 </h2>
-                <p className="text-sm sm:text-base leading-relaxed text-slate-200">
+                <p className="text-sm sm:text-base leading-relaxed text-slate-300">
                   {leadArticle.excerpt}
                 </p>
               </div>
-              <div className="flex items-center justify-between pt-5 border-t border-[#DFB96E]/15">
-                <span className="text-xs text-slate-300">By {leadArticle.author}</span>
+              <div className="flex items-center justify-between pt-5 border-t border-[#DFB96E]/20">
+                <span className="text-xs text-slate-400">By {leadArticle.author}</span>
                 <span className="inline-flex items-center gap-2 text-xs font-bold text-[#F1D99F]">
                   <BookOpen className="h-4 w-4" />
                   Read Complete Guide
@@ -418,7 +418,7 @@ export function BlogPage({
 
         {/* Remaining Guides Grid */}
         {restArticles.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {restArticles.map((article, idx) => (
               <motion.article
                 key={article.id}
@@ -457,10 +457,10 @@ export function BlogPage({
                     <h2 className="font-display text-xl sm:text-2xl font-semibold text-white group-hover:text-[#F1D99F] transition-colors leading-snug">
                       {article.title}
                     </h2>
-                    <p className="text-sm leading-relaxed text-slate-200">{article.excerpt}</p>
+                    <p className="text-sm leading-relaxed text-slate-300">{article.excerpt}</p>
                   </div>
-                  <div className="pt-4 border-t border-[#DFB96E]/15 flex items-center justify-between text-xs gap-3">
-                    <span className="text-slate-300 truncate">Focus: {article.targetKeyword}</span>
+                  <div className="pt-4 border-t border-[#DFB96E]/20 flex items-center justify-between text-xs gap-3">
+                    <span className="text-slate-400 truncate">Focus: {article.targetKeyword}</span>
                     <span className="font-bold text-[#F1D99F] inline-flex items-center gap-1 shrink-0">
                       Read Guide
                       <ArrowRight className="h-3.5 w-3.5" />

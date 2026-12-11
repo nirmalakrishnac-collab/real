@@ -246,7 +246,7 @@ export function LeadCaptureForm({
               className={`${inputBase} ${errors.fullName ? 'border-red-500' : inputNormalBorder}`}
             />
             {errors.fullName && (
-              <p className="mt-1 text-xs text-red-300">{errors.fullName}</p>
+              <p className={`mt-1 text-xs ${isDark ? 'text-red-300' : 'text-red-600'}`}>{errors.fullName}</p>
             )}
           </div>
 
@@ -268,7 +268,7 @@ export function LeadCaptureForm({
               className={`${inputBase} font-mono tabular-nums ${errors.phone ? 'border-red-500' : inputNormalBorder}`}
             />
             {errors.phone && (
-              <p className="mt-1 text-xs text-red-300">{errors.phone}</p>
+              <p className={`mt-1 text-xs ${isDark ? 'text-red-300' : 'text-red-600'}`}>{errors.phone}</p>
             )}
           </div>
         </div>
@@ -292,7 +292,7 @@ export function LeadCaptureForm({
               className={`${inputBase} ${errors.email ? 'border-red-500' : inputNormalBorder}`}
             />
             {errors.email && (
-              <p className="mt-1 text-xs text-red-300">{errors.email}</p>
+              <p className={`mt-1 text-xs ${isDark ? 'text-red-300' : 'text-red-600'}`}>{errors.email}</p>
             )}
           </div>
 

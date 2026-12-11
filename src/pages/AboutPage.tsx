@@ -12,8 +12,8 @@ interface AboutPageProps {
 export function AboutPage({ onNavigate }: AboutPageProps) {
   return (
     <div className="luxury-sapphire-band text-white">
-      {/* Full-Bleed Cinematic Royal Sapphire Banner */}
-      <section className="relative overflow-hidden border-b border-[#DFB96E]/20">
+      {/* Royal Sapphire Editorial Hero Banner */}
+      <section className="relative overflow-hidden border-b border-[#DFB96E]/25">
         <div className="absolute inset-0">
           <SmartImage
             src={BRAND_ASSETS.clubhouseAi}
@@ -67,65 +67,67 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Editorial 4 Pillars on Royal Sapphire */}
+      {/* Imperial Royal Sapphire 4 Pillars */}
       <section
         aria-labelledby="pillars-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-12"
+        className="luxury-sapphire-band text-white py-16 sm:py-20"
       >
-        <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-bold tracking-wider text-[#F1D99F]">
-            Strategic Land Selection
-          </p>
-          <h2
-            id="pillars-heading"
-            className="font-display text-3xl sm:text-5xl font-semibold text-white leading-[1.12]"
-          >
-            Four Growth Pillars Behind Luxury Gated Community Plots near ORR Exit 12
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {[
-            {
-              title: '01. Adibatla Aerospace & IT Corridor (GHMC)',
-              body: 'Anchored by TCS Adibatla, Tata Boeing Aerospace, Tata Lockheed Martin, and Foxconn’s Kongara Kalan electronics campus, Adibatla generates resilient residential demand for HMDA approved plots in Adibatla with direct 40-feet and 100-feet approach roads.',
-              metric: '5 Mins to ORR Exit 12 · 6 Mins to TCS Adibatla',
-            },
-            {
-              title: '02. Bharat Future City at Yacharam',
-              body: 'Positioned as Telangana’s fourth planned urban nucleus—uniting AI campuses, Young India Skills University, clean life sciences, and Regional Ring Road (RRR) access—plots in Bharat Future City Yacharam offer early-cycle entry from ₹11,000 to ₹16,000 per Sq.Yd.',
-              metric: 'DTCP L.P. 230/2021/H & FCDA 008820/2025',
-            },
-            {
-              title: '03. Engineering-First Civil Infrastructure',
-              body: 'We build cement concrete (CC) and heavy-duty BT roads, stormwater drains, underground electrical lines, overhead water tanks, and grand secured entrance arches upfront—so buyers inspect tangible ground progress before registration.',
-              metric: '100% Vaastu Demarcated Layouts',
-            },
-            {
-              title: '04. Transparent Developer Pricing & Bank Loans',
-              body: 'Every estate publishes its exact base rate per Sq.Yd alongside facing, road width, corpus fund, and bank loan schedules. Zero hidden brokerage fees, full link-document review, and smooth nationalized/private bank loan approvals.',
-              metric: 'Up to 75% Bank Loan Eligibility',
-            },
-          ].map((pillar, idx) => (
-            <motion.div
-              key={pillar.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="sapphire-card rounded-2xl p-8 flex flex-col justify-between space-y-6"
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs font-bold tracking-wider text-[#F1D99F]">
+              Strategic Land Selection
+            </p>
+            <h2
+              id="pillars-heading"
+              className="font-display text-3xl sm:text-5xl font-semibold text-white leading-[1.12]"
             >
-              <div className="space-y-3">
-                <h3 className="font-display text-2xl font-semibold text-white">
-                  {pillar.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-slate-200">{pillar.body}</p>
-              </div>
-              <div className="pt-4 border-t border-[#DFB96E]/15 font-mono text-xs tabular-nums text-[#F1D99F] font-semibold">
-                {pillar.metric}
-              </div>
-            </motion.div>
-          ))}
+              Four Growth Pillars Behind Luxury Gated Community Plots near ORR Exit 12
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {[
+              {
+                title: '01. Adibatla Aerospace & IT Corridor (GHMC)',
+                body: 'Anchored by TCS Adibatla, Tata Boeing Aerospace, Tata Lockheed Martin, and Foxconn’s Kongara Kalan electronics campus, Adibatla generates resilient residential demand for HMDA approved plots in Adibatla with direct 40-feet and 100-feet approach roads.',
+                metric: '5 Mins to ORR Exit 12 · 6 Mins to TCS Adibatla',
+              },
+              {
+                title: '02. Bharat Future City at Yacharam',
+                body: 'Positioned as Telangana’s fourth planned urban nucleus—uniting AI campuses, Young India Skills University, clean life sciences, and Regional Ring Road (RRR) access—plots in Bharat Future City Yacharam offer early-cycle entry from ₹11,000 to ₹16,000 per Sq.Yd.',
+                metric: 'DTCP L.P. 230/2021/H & FCDA 008820/2025',
+              },
+              {
+                title: '03. Engineering-First Civil Infrastructure',
+                body: 'We build cement concrete (CC) and heavy-duty BT roads, stormwater drains, underground electrical lines, overhead water tanks, and grand secured entrance arches upfront—so buyers inspect tangible ground progress before registration.',
+                metric: '100% Vaastu Demarcated Layouts',
+              },
+              {
+                title: '04. Transparent Developer Pricing & Bank Loans',
+                body: 'Every estate publishes its exact base rate per Sq.Yd alongside facing, road width, corpus fund, and bank loan schedules. Zero hidden brokerage fees, full link-document review, and smooth nationalized/private bank loan approvals.',
+                metric: 'Up to 75% Bank Loan Eligibility',
+              },
+            ].map((pillar, idx) => (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="sapphire-card rounded-2xl p-8 flex flex-col justify-between space-y-6"
+              >
+                <div className="space-y-3">
+                  <h3 className="font-display text-2xl font-semibold text-white">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-slate-300">{pillar.body}</p>
+                </div>
+                <div className="pt-4 border-t border-[#DFB96E]/20 font-mono text-xs tabular-nums text-[#F1D99F] font-bold">
+                  {pillar.metric}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 

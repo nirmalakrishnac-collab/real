@@ -31,7 +31,7 @@ export function ContactPage({ prefill }: ContactPageProps) {
   const [localPrefill, setLocalPrefill] = useState<PrefillInquiry | undefined>(prefill);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
-  // Keep local state synchronized whenever a quote or site visit is triggered from another page/modal
+  // Keep local state synchronized whenever a quote or site visit is triggered from another page
   useEffect(() => {
     if (prefill) {
       setLocalPrefill(prefill);
@@ -40,8 +40,8 @@ export function ContactPage({ prefill }: ContactPageProps) {
 
   return (
     <div className="luxury-sapphire-band text-white">
-      {/* Cinematic Royal Sapphire Concierge Header */}
-      <section className="relative overflow-hidden border-b border-[#DFB96E]/20">
+      {/* Royal Sapphire Concierge Header */}
+      <section className="relative overflow-hidden border-b border-[#DFB96E]/25">
         <div className="absolute inset-0">
           <SmartImage
             src={BRAND_ASSETS.vipLoungeAi}
@@ -50,24 +50,24 @@ export function ContactPage({ prefill }: ContactPageProps) {
             containerClassName="w-full h-full"
             className="w-full h-full object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061126] via-[#0A1B3B]/88 to-[#07142B]/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061126] via-[#0A1B3B]/88 to-[#07142B]/55" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-4">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 space-y-4">
           <div className="text-xs font-bold tracking-wider text-[#F1D99F]">
             Direct Developer Desk · Zero Brokerage · Instant Callback
           </div>
           <h1 className="font-display text-[clamp(2.2rem,3.8vw,3.5rem)] font-semibold leading-[1.08] text-white max-w-3xl">
             Book a Private Site Visit for Open Plots in Hyderabad
           </h1>
-          <p className="text-base text-slate-200 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
             Receive verified HMDA, DTCP &amp; FCDA layout copies, available East &amp; Corner plots near ORR Exit 12 or Bharat Future City Yacharam, and direct SGD Developers pricing.
           </p>
         </div>
       </section>
 
-      {/* Main 2-Column Conversion Split */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      {/* Main 2-Column Conversion Split on Imperial Royal Sapphire */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left: Quick Venture Selector & Contact Crest */}
         <div className="lg:col-span-5 space-y-8">
           <div className="space-y-3.5">
@@ -84,30 +84,22 @@ export function ContactPage({ prefill }: ContactPageProps) {
                     onClick={() =>
                       setLocalPrefill({
                         projectName: project.name,
-                        plotSummary: `Requesting official brochure, available facing plots, and private site visit for ${project.name} (${project.location}) at ₹${project.basicPrice.toLocaleString('en-IN')}/Sq.Yd.`,
+                        plotSummary: `Requesting available facing plots and private site visit for ${project.name} (${project.location}) at ₹${project.basicPrice.toLocaleString('en-IN')}/Sq.Yd.`,
                       })
                     }
                     className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                       isSelected
-                        ? 'gold-sheen-btn text-[#07142B] border-[#F1D99F]'
-                        : 'bg-[#0C2147]/90 text-white border-[#DFB96E]/25 hover:border-[#DFB96E]/70 hover:bg-[#112B5B]'
+                        ? 'bg-[#143368] text-white border-[#F1D99F] shadow-[0_12px_28px_rgba(223,185,110,0.18)]'
+                        : 'bg-[#0D2248]/90 text-white border-[#DFB96E]/25 hover:border-[#F1D99F]'
                     }`}
                   >
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-sm font-bold">{project.name}</span>
-                      <span
-                        className={`font-mono text-xs tabular-nums ${
-                          isSelected ? 'text-[#07142B] font-bold' : 'text-[#F1D99F] font-semibold'
-                        }`}
-                      >
+                      <span className="text-sm font-bold text-white">{project.name}</span>
+                      <span className="font-mono text-xs tabular-nums text-[#F1D99F] font-bold">
                         ₹{project.basicPrice.toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <p
-                      className={`mt-1 text-[11px] truncate ${
-                        isSelected ? 'text-[#07142B]/80 font-medium' : 'text-slate-300'
-                      }`}
-                    >
+                    <p className="mt-1 text-[11px] truncate text-slate-300">
                       {project.approvalAuthority} · {project.corridor}
                     </p>
                   </button>
@@ -118,7 +110,7 @@ export function ContactPage({ prefill }: ContactPageProps) {
 
           {/* Direct Advisory Crest Card */}
           <div className="sapphire-card rounded-2xl p-6 space-y-5">
-            <div className="bg-white rounded-xl py-2.5 px-4 flex items-center justify-center border border-[#DFB96E]/35">
+            <div className="bg-white rounded-xl py-2.5 px-4 flex items-center justify-center border border-[#DFB96E]/35 shadow-sm">
               <div className="h-[64px] w-[112px] overflow-hidden flex items-center justify-center">
                 <img
                   src={BRAND_ASSETS.logo}
@@ -146,7 +138,7 @@ export function ContactPage({ prefill }: ContactPageProps) {
                   <div className="font-semibold text-white">Direct Inquiry Email</div>
                   <a
                     href="mailto:nirmalakrishnac@gmail.com"
-                    className="text-xs text-[#F1D99F] hover:underline"
+                    className="text-xs font-semibold text-[#F1D99F] hover:underline"
                   >
                     nirmalakrishnac@gmail.com
                   </a>
@@ -165,7 +157,7 @@ export function ContactPage({ prefill }: ContactPageProps) {
                 <ShieldCheck className="h-4 w-4 text-[#F1D99F] mt-1 shrink-0" />
                 <div>
                   <div className="font-semibold text-white">Verified Registrations</div>
-                  <p className="text-xs font-mono tabular-nums text-[#F1D99F]">
+                  <p className="text-xs font-mono tabular-nums text-[#F1D99F] font-semibold">
                     TG RERA P02400010237 · P02400006514 · FCDA 008820/2025
                   </p>
                 </div>
@@ -174,13 +166,13 @@ export function ContactPage({ prefill }: ContactPageProps) {
           </div>
         </div>
 
-        {/* Right: High-CTR FormSubmit.co Contact Form */}
+        {/* Right: Royal Sapphire High-CTR FormSubmit.co Contact Form */}
         <div className="lg:col-span-7">
           <LeadCaptureForm
             prefill={localPrefill || prefill}
             variant="dark"
             sourceLabel="Dedicated Contact & Site Visit Page"
-            heading="Schedule Your Private Site Visit & Receive Price Sheets"
+            heading="Schedule Your Private Site Visit & Receive Details"
             subheading="Complete the form below to receive instant FormSubmit confirmation along with LP numbers, layout maps, and available East / Corner plot options."
           />
         </div>

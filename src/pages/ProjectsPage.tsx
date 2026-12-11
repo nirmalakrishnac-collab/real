@@ -170,7 +170,7 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
             </button>
           </div>
         ) : (
-          /* Luxury Responsive Portfolio Grid */
+          /* Luxury Royal Sapphire Portfolio Grid */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
             {filteredProjects.map((project, index) => (
               <motion.article
@@ -188,7 +188,7 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
                 <button
                   type="button"
                   onClick={() => onInspectProject(project)}
-                  aria-label={`Inspect ${project.name} full details, location map and brochure`}
+                  aria-label={`Inspect ${project.name} full details and location map`}
                   className="relative w-full text-left cursor-pointer overflow-hidden block"
                 >
                   <SmartImage
@@ -206,7 +206,7 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#081630] via-[#081630]/55 to-transparent px-4 py-3 flex items-center justify-between text-white">
                     <span className="text-[11px] font-semibold inline-flex items-center gap-1.5 text-[#F4DFAA]">
                       <Eye className="h-3.5 w-3.5" />
-                      Details, Amenities &amp; Google Map
+                      Details, Amenities &amp; Map
                     </span>
                     <span className="font-mono text-[11px] font-bold text-white">
                       {project.approvalAuthority}

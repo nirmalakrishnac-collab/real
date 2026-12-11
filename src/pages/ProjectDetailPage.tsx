@@ -16,6 +16,7 @@ import {
   Sparkles,
   TrainFront,
   GraduationCap,
+  HeartPulse,
   Briefcase,
   FerrisWheel,
   ExternalLink,
@@ -67,6 +68,8 @@ function renderNeighbourhoodIcon(category: NeighbourhoodCategory) {
       return <TrainFront className={cls} />;
     case 'Education':
       return <GraduationCap className={cls} />;
+    case 'Healthcare':
+      return <HeartPulse className={cls} />;
     case 'Workplaces':
       return <Briefcase className={cls} />;
     case 'Entertainment':
@@ -90,7 +93,13 @@ export function ProjectDetailPage({
   }, [project.id]);
 
   const availableNeighbourhoodCategories = useMemo(() => {
-    const order: NeighbourhoodCategory[] = ['Transport', 'Education', 'Workplaces', 'Entertainment'];
+    const order: NeighbourhoodCategory[] = [
+      'Transport',
+      'Education',
+      'Healthcare',
+      'Workplaces',
+      'Entertainment',
+    ];
     return order.filter((cat) => project.neighbourhood.some((n) => n.category === cat));
   }, [project]);
 
@@ -265,8 +274,8 @@ export function ProjectDetailPage({
               </div>
             </section>
 
-            {/* Floor Plans Section (e.g., Myron Mall Site View) */}
-            {project.floorPlanImage && (
+            {/* Floor Plans Section (Supports single site layout or multiple villa floor plans) */}
+            {((project.floorPlans && project.floorPlans.length > 0) || project.floorPlanImage) && (
               <section
                 id="section-floor-plans"
                 aria-labelledby="floor-plans-heading"
@@ -275,7 +284,7 @@ export function ProjectDetailPage({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold tracking-wider text-[#9C7228] uppercase">
-                      Site Layout
+                      Layouts &amp; Blueprints
                     </p>
                     <h2
                       id="floor-plans-heading"
@@ -302,21 +311,60 @@ export function ProjectDetailPage({
                     )}
                   </button>
                 </div>
-                <div className="bg-white rounded-2xl border border-[#E6DCC7] p-4 sm:p-6 overflow-auto shadow-[0_10px_28px_rgba(11,31,66,0.06)]">
-                  <img
-                    src={project.floorPlanImage}
-                    alt={project.floorPlanLabel || `${project.name} floor plan and site view`}
-                    referrerPolicy="no-referrer"
-                    className={`mx-auto object-contain transition-all duration-300 ${
-                      floorPlanZoomed ? 'w-full max-w-4xl' : 'max-h-[380px] w-auto'
-                    }`}
-                  />
-                  {project.floorPlanLabel && (
-                    <p className="mt-3 text-center text-xs font-semibold text-slate-600">
-                      {project.floorPlanLabel}
-                    </p>
-                  )}
-                </div>
+
+                {(() => {
+                  const plans =
+                    project.floorPlans && project.floorPlans.length > 0
+                      ? project.floorPlans
+                      : project.floorPlanImage
+                        ? [
+                            {
+                              src: project.floorPlanImage,
+                              label: project.floorPlanLabel || `${project.name} Floor Plan`,
+                            },
+                          ]
+                        : [];
+                  return (
+                    <div
+                      className={`grid gap-5 ${
+                        plans.length > 1 && !floorPlanZoomed
+                          ? 'grid-cols-1 md:grid-cols-2'
+                          : 'grid-cols-1'
+                      }`}
+                    >
+                      {plans.map((plan) => (
+                        <div
+                          key={plan.src}
+                          onClick={() => setFloorPlanZoomed((z) => !z)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setFloorPlanZoomed((z) => !z);
+                            }
+                          }}
+                          title={floorPlanZoomed ? 'Click to fit view' : 'Click to expand floor plan'}
+                          className="bg-white rounded-2xl border border-[#E6DCC7] hover:border-[#C89B3C] p-4 sm:p-5 overflow-auto shadow-[0_10px_28px_rgba(11,31,66,0.06)] transition-colors cursor-pointer"
+                        >
+                          <img
+                            src={plan.src}
+                            alt={plan.label}
+                            referrerPolicy="no-referrer"
+                            className={`mx-auto object-contain transition-all duration-300 ${
+                              floorPlanZoomed ? 'w-full max-w-4xl' : 'max-h-[340px] w-full'
+                            }`}
+                          />
+                          {plan.label && (
+                            <p className="mt-3 text-center text-xs font-semibold text-slate-600">
+                              {plan.label}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })()}
               </section>
             )}
 
