@@ -6,6 +6,21 @@ import twilightPromenadeAiImg from '../assets/images/luxury_twilight_promenade_1
 import vipLoungeAiImg from '../assets/images/luxury_interior_lounge_1796927760730.jpg';
 
 export type ApprovalAuthority = 'HMDA' | 'DTCP' | 'FCDA';
+export type PropertyCategory =
+  | 'Open Plots'
+  | 'Villas'
+  | 'High-Rise Apartments'
+  | 'Commercial Spaces';
+export type PropertyStatus =
+  | 'Ongoing'
+  | 'Ready to Move'
+  | 'Under Construction'
+  | 'Upcoming';
+export type NeighbourhoodCategory =
+  | 'Transport'
+  | 'Education'
+  | 'Workplaces'
+  | 'Entertainment';
 
 export interface PriceExtraCharge {
   label: string;
@@ -14,26 +29,58 @@ export interface PriceExtraCharge {
   category: 'facing' | 'road' | 'finance' | 'fund';
 }
 
+export interface ProjectHighlightCard {
+  title: string;
+  detail: string;
+  icon: 'area' | 'approval' | 'rera' | 'roads' | 'sizes' | 'facing' | 'price' | 'clubhouse';
+}
+
+export interface SpecificationItem {
+  label: string;
+  value: string;
+}
+
+export interface NeighbourhoodItem {
+  landmark: string;
+  distance: string;
+  category: NeighbourhoodCategory;
+}
+
 export interface ProjectVenture {
   id: string;
   slug: string;
   name: string;
   subtitle: string;
+  category: PropertyCategory;
+  status: PropertyStatus;
+  developer: string;
   location: string;
-  corridor: 'ORR Exit 12' | 'Bharat Future City';
+  corridor: 'ORR Exit 12' | 'Bharat Future City' | 'West Hyderabad';
   approvalAuthority: ApprovalAuthority;
   approvalCode: string;
   reraNumber: string;
   bankLoan: string;
-  basicPrice: number;
+  basicPrice: number; // > 0 for Open Plots priced per Sq.Yd (powers PlotCostCalculator)
+  priceDisplay: string;
+  priceUnitLabel: string;
+  totalArea: string;
+  totalUnits: string;
   plotSizes: string;
   roadWidths: string;
   heroImage: string;
-  brochureImage: string;
+  brochureImage?: string;
+  floorPlanImage?: string;
+  floorPlanLabel?: string;
   galleryImages: { src: string; caption: string; alt: string }[];
   summary: string;
+  overviewParagraphs: string[];
   highlights: string[];
+  highlightCards: ProjectHighlightCard[];
+  specifications: SpecificationItem[];
+  amenities: string[];
   connectivity: { landmark: string; time: string }[];
+  neighbourhood: NeighbourhoodItem[];
+  mapQuery: string;
   extraCharges: PriceExtraCharge[];
   note?: string;
   targetKeyword: string;
@@ -56,6 +103,10 @@ export const BRAND_ASSETS = {
   droneAmenity: '/assets/aistudio/IMG-20261210-WA0073_4fdcdf83.jpg',
   droneGridCenter: '/assets/aistudio/IMG-20261210-WA0071_b83207c0.jpg',
   droneGridNorth: '/assets/aistudio/IMG-20261210-WA0075_44f7cbdf.jpg',
+  myronMallFacade: '/assets/aistudio/1_bf50ccde.jpg',
+  myronMallSiteView: '/assets/aistudio/2_9b57d664.jpg',
+  myronMallRetail: '/assets/aistudio/3_046aed09.jpg',
+  myronMallCinema: '/assets/aistudio/4_3b3ec90f.jpg',
 };
 
 export const PRIMARY_SEO_KEYWORDS = [
@@ -66,59 +117,118 @@ export const PRIMARY_SEO_KEYWORDS = [
   'DTCP & RERA Approved Plots in Hyderabad',
 ] as const;
 
+/**
+ * Flagship 4 SGD Developers Open Plot Estates (powering Home showcase, comparison matrix & Plot Cost Calculator)
+ */
 export const PROJECTS: ProjectVenture[] = [
   {
     id: 'sgd-elite',
-    slug: 'sgd-elite-adibatla-orr-exit-12',
+    slug: 'sgd-elite-chinthapallyguda-adibatla',
     name: 'SGD Elite',
-    subtitle: 'HMDA & RERA Approved Gated Villa Plots',
-    location: 'Adibatla (GHMC), Sagar Road, ORR Exit 12',
+    subtitle: 'HMDA & TG RERA Approved Gated Open Plots in Adibatla',
+    category: 'Open Plots',
+    status: 'Ongoing',
+    developer: 'SGD Developers',
+    location: 'Chinthapallyguda, Ibrahimpatnam, Rangareddy',
     corridor: 'ORR Exit 12',
     approvalAuthority: 'HMDA',
     approvalCode: 'LP No: 0800/HMDA/SWDL/2025',
     reraNumber: 'TG RERA: P02400010237',
     bankLoan: 'Bank Loan Available',
     basicPrice: 29000,
-    plotSizes: '165 – 400 Sq.Yds',
-    roadWidths: '40 ft & 100 ft Master Roads',
-    heroImage: BRAND_ASSETS.sgdGrandArch,
+    priceDisplay: '₹29,000*',
+    priceUnitLabel: 'per Sq. Yard',
+    totalArea: 'Approximately 20 Acres',
+    totalUnits: '243 Residential Plots',
+    plotSizes: '150, 167, 200, 300 & 700 Sq. Yards',
+    roadWidths: '30 ft to 40 ft Wide CC Roads & 100 ft Master Access',
+    heroImage: BRAND_ASSETS.clubhouseAi,
     brochureImage: '/assets/aistudio/IMG-20261210-WA0010_2bd213a0.jpg',
     galleryImages: [
       {
-        src: BRAND_ASSETS.sgdGrandArch,
-        caption: 'Grand SGD Architectural Entrance Archway',
-        alt: 'SGD Elite HMDA approved plots in Adibatla entrance arch',
+        src: BRAND_ASSETS.clubhouseAi,
+        caption: 'Luxury 1,961 Sq. Yards Clubhouse & Landscaped Poolside Pavilion',
+        alt: 'SGD Elite Chinthapallyguda Ibrahimpatnam luxury clubhouse and open plots in Adibatla',
       },
       {
         src: BRAND_ASSETS.siteCcRoad1,
-        caption: 'Ready Cement Concrete Internal Roads & Curbing',
-        alt: 'Developed CC roads at SGD Elite Adibatla open plots in Hyderabad',
+        caption: 'Developed 30 ft to 40 ft Cement Concrete Internal Roads with Footpaths',
+        alt: 'Developed CC roads at SGD Elite Chinthapallyguda Adibatla open plots in Hyderabad',
       },
       {
         src: BRAND_ASSETS.siteCcRoad2,
-        caption: 'Clear Demarcated Villa Plots with Avenue Palms',
+        caption: 'Clear Demarcated Residential Plots with Avenue Palms',
         alt: 'Luxury gated community plots near ORR Exit 12 Adibatla site view',
       },
       {
-        src: BRAND_ASSETS.clubhouseAi,
-        caption: 'Lifestyle Landscape & Pavilion Vision',
-        alt: 'Luxury landscaped park and clubhouse inspiration for SGD Elite Adibatla',
+        src: BRAND_ASSETS.sgdGrandArch,
+        caption: 'Secured SGD Developers Gated Entrance Archway',
+        alt: 'SGD Elite HMDA approved plots in Adibatla gated entrance',
       },
     ],
     summary:
-      'Positioned inside the GHMC limits of Adibatla along Sagar Road and minutes from ORR Exit 12, SGD Elite delivers ready-for-construction HMDA and TG RERA approved residential plots surrounded by TCS Adibatla, Tata Aerospace SEZ, and Foxconn’s southern growth belt.',
+      'Spread across approximately 20 acres with 243 residential plots in Chinthapallyguda village, Ibrahimpatnam Mandal (Adibatla), SGD Elite is an HMDA (LP No: 0800/HMDA/SWDL/2025) and TG RERA (P02400010237) approved gated community with a 1,961 Sq. Yards luxury clubhouse just 5 km from ORR Exit No. 12.',
+    overviewParagraphs: [
+      'SGD Elite is an HMDA & TG RERA approved gated open plot community by SGD Developers in Chinthapallyguda village, Ibrahimpatnam Mandal, Adibatla, Ranga Reddy District. Located near Bongloor Junction and ORR Exit No. 12, it spans approximately 20 acres and comprises 243 well-planned residential plots.',
+      'Plots are designed in 150, 167, 200, 300, and 700 Sq. Yard sizes with North, East, West, South, and Corner facings priced from ₹29,000* per Sq. Yard. The layout features 30 ft to 40 ft wide CC internal roads with footpaths, underground drainage, underground electricity, overhead water tank with individual plot pipelines, full avenue compound wall, CCTV surveillance, 24/7 security, and a 1,961 Sq. Yards luxury clubhouse.',
+      'Positioned in one of Hyderabad’s fastest-growing corridors, SGD Elite sits 5 km from Bongloor Junction (ORR Exit No. 12), 7 km from TCS Adibatla, 8 km from Tata Aerospace & IT/ITES SEZ, 12 km from Wonderla Amusement Park, and 15 km from Foxconn, with top colleges and schools starting just 100 m away.',
+    ],
     highlights: [
-      'HMDA Approved layout (LP No: 0800/HMDA/SWDL/2025) & TG RERA P02400010237',
-      'Direct access to 100-feet Master Road and 40-feet CC internal avenues',
-      'Underground drainage, electricity cabling, and continuous water supply lines',
-      'Clear 100% Vaastu-compliant demarcations with instant bank loan eligibility',
+      '20 Acres, 243 Residential Plots — HMDA LP No: 0800/HMDA/SWDL/2025 & TG RERA P02400010237',
+      '1,961 Sq. Yards Luxury Clubhouse with 30 ft to 40 ft wide CC roads & footpaths',
+      'Plot sizes of 150, 167, 200, 300 & 700 Sq. Yards across North, East, West, South & Corner facings',
+      '5 km to ORR Exit 12, 7 km to TCS Adibatla & 100 m to Agastya Junior College',
+    ],
+    highlightCards: [
+      { title: '20 Acres, 243 Plots', detail: 'Gated open plot community in Adibatla', icon: 'area' },
+      { title: 'HMDA Approved Layout', detail: 'LP No: 0800/HMDA/SWDL/2025', icon: 'approval' },
+      { title: 'TG RERA Approved', detail: 'RERA No: P02400010237', icon: 'rera' },
+      { title: 'Wide Internal Roads', detail: '30 ft to 40 ft wide CC roads', icon: 'roads' },
+      { title: 'Plot Sizes', detail: '150, 167, 200, 300 & 700 Sq. Yards', icon: 'sizes' },
+      { title: 'All Facings', detail: 'North, East, West, South & Corner Plots', icon: 'facing' },
+      { title: 'Direct Price', detail: '₹29,000* per Sq. Yard', icon: 'price' },
+      { title: 'Luxury Clubhouse', detail: '1,961 Sq. Yards Clubhouse', icon: 'clubhouse' },
+    ],
+    specifications: [
+      { label: 'Developer', value: 'SGD Developers' },
+      { label: 'Total Area', value: 'Approximately 20 Acres (243 Plots)' },
+      { label: 'Approval Authority', value: 'HMDA (Hyderabad Metropolitan Development Authority)' },
+      { label: 'Layout Approval Number', value: 'LP No: 0800/HMDA/SWDL/2025' },
+      { label: 'TG RERA Registration', value: 'P02400010237' },
+      { label: 'Property Type', value: 'Open Plots · Gated Community' },
+      { label: 'Location', value: 'Chinthapallyguda, Ibrahimpatnam, Rangareddy' },
+      { label: 'Plot Sizes & Clubhouse', value: '150–700 Sq. Yards · 1,961 Sq. Yards Clubhouse' },
+    ],
+    amenities: [
+      'Luxury Clubhouse (1,961 Sq. Yards)',
+      'CC Roads with Footpaths (30 ft & 40 ft)',
+      'Underground Drainage System',
+      'Underground Electricity',
+      'Overhead Water Tank',
+      'Water Pipeline Connection to Each Plot',
+      'Full Avenue Compound Wall',
+      'CCTV Surveillance & 24/7 Security',
     ],
     connectivity: [
-      { landmark: 'ORR Exit 12 (Bongulooru)', time: '5 Mins' },
-      { landmark: 'TCS Adibatla & Aerospace SEZ', time: '6 Mins' },
-      { landmark: 'Wonderla Amusement Park', time: '10 Mins' },
-      { landmark: 'RGIA Shamshabad International Airport', time: '22 Mins' },
+      { landmark: 'Bongloor Junction (ORR Exit 12)', time: '5 km' },
+      { landmark: 'TCS Adibatla', time: '7 km' },
+      { landmark: 'Tata Aerospace & IT/ITES SEZ', time: '8 km' },
+      { landmark: 'Wonderla Amusement Park', time: '12 km' },
     ],
+    neighbourhood: [
+      { landmark: 'Bongloor Junction (ORR Exit No. 12)', distance: '5 km', category: 'Transport' },
+      { landmark: 'LB Nagar X Roads & Metro Station', distance: '20 min drive', category: 'Transport' },
+      { landmark: 'TCS Adibatla', distance: '7 km', category: 'Workplaces' },
+      { landmark: 'Tata Aerospace & IT/ITES SEZ', distance: '8 km', category: 'Workplaces' },
+      { landmark: 'Ranga Reddy District Collectorate', distance: '15 km', category: 'Workplaces' },
+      { landmark: 'Foxconn', distance: '15 km', category: 'Workplaces' },
+      { landmark: 'Wonderla Amusement Park', distance: '12 km', category: 'Entertainment' },
+      { landmark: 'Agastya Junior College', distance: '100 m', category: 'Education' },
+      { landmark: 'Keshav Memorial Engineering College', distance: '200 m', category: 'Education' },
+      { landmark: 'IRIS Florets World School', distance: '1 km', category: 'Education' },
+      { landmark: 'Pallavi International School', distance: '1 km', category: 'Education' },
+    ],
+    mapQuery: 'SGD Elite, Chinthapallyguda, Ibrahimpatnam, Rangareddy, Telangana',
     extraCharges: [
       { label: 'East Facing Plot', amount: 200, unit: 'Per Sq.Yd', category: 'facing' },
       { label: "40' Ft Road Facing Plot", amount: 300, unit: 'Per Sq.Yd', category: 'road' },
@@ -132,25 +242,270 @@ export const PROJECTS: ProjectVenture[] = [
     targetKeyword: 'HMDA Approved Plots in Adibatla',
   },
   {
+    id: 'sgd-eon-city',
+    slug: 'sgd-eon-city-kothapalli-yacharam',
+    name: 'SGD Eon City',
+    subtitle: 'FCDA & TG RERA Approved Mega Plotted Township in Bharat Future City',
+    category: 'Open Plots',
+    status: 'Ongoing',
+    developer: 'SGD Developers',
+    location: 'Kothapalli, Yacharam, Bharat Future City',
+    corridor: 'Bharat Future City',
+    approvalAuthority: 'FCDA',
+    approvalCode: 'FCDA No: 008820/FCDA/00061/SWDL/YCH/2025',
+    reraNumber: 'TG RERA Registered',
+    bankLoan: '50% Bank Loan Available',
+    basicPrice: 11000,
+    priceDisplay: '₹11,000*',
+    priceUnitLabel: 'per Sq. Yard',
+    totalArea: 'Mega Phase-1 Plotted Township',
+    totalUnits: '700+ Plotted Units',
+    plotSizes: '150 – 600 Sq. Yards',
+    roadWidths: '33 ft, 40 ft, 60 ft & 100 ft Wide BT Roads',
+    heroImage: BRAND_ASSETS.sgdGrandArch,
+    brochureImage: '/assets/aistudio/IMG-20261210-WA0009_83a8b0f9.jpg',
+    galleryImages: [
+      {
+        src: BRAND_ASSETS.sgdGrandArch,
+        caption: 'SGD Eon City Grand Architectural Entrance Archway',
+        alt: 'SGD Eon City Kothapalli Yacharam Bharat Future City grand entrance arch',
+      },
+      {
+        src: BRAND_ASSETS.droneGridCenter,
+        caption: 'Top-Down Drone Grid of Plotted Infrastructure in Kothapalli',
+        alt: 'SGD Eon City plots in Bharat Future City Yacharam aerial grid',
+      },
+      {
+        src: BRAND_ASSETS.droneGridNorth,
+        caption: 'Northern Sector BT Roads & Demarcated Residential Blocks',
+        alt: 'FCDA approved open plots in Hyderabad Yacharam aerial layout',
+      },
+      {
+        src: BRAND_ASSETS.droneAmenity,
+        caption: 'Community Park, Gazebo & Overhead Water Infrastructure',
+        alt: 'Gated community amenities and water tank in Kothapalli Yacharam Hyderabad',
+      },
+    ],
+    summary:
+      'Located at Kothapalli, Yacharam inside Telangana’s flagship Bharat Future City zone, SGD Eon City offers FCDA-approved (008820/FCDA/00061/SWDL/YCH/2025) and TG RERA registered residential plots from ₹11,000* per Sq. Yard with wide 60 ft & 100 ft roads and 50% bank loan support.',
+    overviewParagraphs: [
+      'SGD Eon City by SGD Developers is a landmark open-plots development at Kothapalli, Yacharam Mandal right inside the Bharat Future City growth corridor along Nagarjuna Sagar Highway in South Hyderabad.',
+      'Backed by FCDA approval (No: 008820/FCDA/00061/SWDL/YCH/2025) and TG RERA registration, the Phase-1 township features 700+ clear-title, 100% Vaastu-compliant plots ranging from 150 to 600 Sq. Yards with wide 33 ft, 40 ft, 60 ft, and 100 ft roads, underground electricity, STP-integrated drainage, overhead water tank, and individual plot water pipelines.',
+      'Positioned close to the proposed Young India Skills University, AI City, Life Sciences Hub, Amazon Data Center zone, and Regional Ring Road (RRR), SGD Eon City delivers the strongest early-cycle appreciation entry point in Bharat Future City with 50% bank loan availability.',
+    ],
+    highlights: [
+      'FCDA Approved (No: 008820/FCDA/00061/SWDL/YCH/2025) & TG RERA registered at Kothapalli, Yacharam',
+      'Most competitive entry price in Bharat Future City at ₹11,000* per Sq. Yard with 50% Bank Loan',
+      'Wide 33 ft, 40 ft, 60 ft & 100 ft internal roads with footpaths, underground power & STP',
+      'Close to Bharat Future City, AI City, Skills University & Proposed Regional Ring Road (RRR)',
+    ],
+    highlightCards: [
+      { title: 'Mega Township', detail: '700+ Plotted Units in Kothapalli', icon: 'area' },
+      { title: 'FCDA Approved', detail: '008820/FCDA/00061/SWDL/YCH/2025', icon: 'approval' },
+      { title: 'TG RERA Registered', detail: 'Clear Title & 100% Vaastu Layout', icon: 'rera' },
+      { title: 'Grand Road Network', detail: '33 ft, 40 ft, 60 ft & 100 ft Roads', icon: 'roads' },
+      { title: 'Flexible Plot Sizes', detail: '150 to 600 Sq. Yards', icon: 'sizes' },
+      { title: 'Direct Entry Price', detail: '₹11,000* per Sq. Yard', icon: 'price' },
+      { title: '50% Bank Loan', detail: 'Approved Housing Finance Support', icon: 'facing' },
+      { title: 'Clubhouse & Pool', detail: 'Proposed Resort-Style Clubhouse', icon: 'clubhouse' },
+    ],
+    specifications: [
+      { label: 'Developer', value: 'SGD Developers' },
+      { label: 'Location', value: 'Kothapalli, Yacharam, Bharat Future City' },
+      { label: 'Approval Authority', value: 'FCDA (Future City Development Authority)' },
+      { label: 'Approval Number', value: '008820/FCDA/00061/SWDL/YCH/2025' },
+      { label: 'Property Type', value: 'Open Plots · Gated Mega Township' },
+      { label: 'Status', value: 'Ongoing' },
+      { label: 'Plot Sizes', value: '150 – 600 Sq. Yards' },
+      { label: 'Bank Loan', value: '50% Bank Loan Available' },
+    ],
+    amenities: [
+      'Grand SGD Entrance Arch & 24/7 Manned Security',
+      'Proposed Luxury Clubhouse & Swimming Pool',
+      'Wide 33 ft, 40 ft, 60 ft & 100 ft Blacktop Roads',
+      'Underground Electricity & Street Lighting',
+      'Underground Drainage & STP Integration',
+      'Overhead Water Tank & Pipeline to Every Plot',
+      'Landscaped Gardens & Children’s Play Area',
+      'Rainwater Harvesting Pits & Avenue Plantation',
+    ],
+    connectivity: [
+      { landmark: 'Bharat Future City Core (Yacharam)', time: '5 Mins' },
+      { landmark: 'Sagar Highway (NH-765)', time: '10 Mins' },
+      { landmark: 'Proposed Regional Ring Road (RRR)', time: '15 Mins' },
+      { landmark: 'RGIA International Airport', time: '32 Mins' },
+    ],
+    neighbourhood: [
+      { landmark: 'Sagar Highway (NH-765)', distance: '10 mins', category: 'Transport' },
+      { landmark: 'Proposed Regional Ring Road (RRR)', distance: '15 mins', category: 'Transport' },
+      { landmark: 'RGIA Shamshabad International Airport', distance: '32 mins', category: 'Transport' },
+      { landmark: 'Bharat Future City & AI City Hub', distance: '5 mins', category: 'Workplaces' },
+      { landmark: 'Life Sciences & Pharma City Corridor', distance: '12 mins', category: 'Workplaces' },
+      { landmark: 'Amazon Data Center Corridor', distance: '18 mins', category: 'Workplaces' },
+      { landmark: 'Young India Skills University', distance: '10 mins', category: 'Education' },
+      { landmark: 'Proposed Govt. Medical College Zone', distance: '14 mins', category: 'Education' },
+      { landmark: 'International Sports Club Zone', distance: '12 mins', category: 'Entertainment' },
+    ],
+    mapQuery: 'Kothapalli, Yacharam, Rangareddy, Telangana',
+    extraCharges: [
+      { label: 'East Plot', amount: 200, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: 'Any Corner Plot (S/E, S/W, N/W)', amount: 300, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: 'North East Plot', amount: 450, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: '60 Ft Road Face Plot', amount: 600, unit: 'Per Sq.Yd', category: 'road' },
+      { label: '60 Ft Any Corner Plot (S/E, S/W, N/W)', amount: 700, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: '60 Ft North East Plot', amount: 1000, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: 'Bank Loan (50%)', amount: 500, unit: 'Per Sq.Yd', category: 'finance' },
+      { label: 'Mortgage Plots', amount: 500, unit: 'Per Sq.Yd (or 50%)', category: 'finance' },
+      { label: 'Corpus Fund', amount: 100, unit: 'Per Sq.Yd', category: 'fund' },
+    ],
+    targetKeyword: 'Plots in Bharat Future City Yacharam',
+  },
+  {
+    id: 'elite-future-county',
+    slug: 'elite-future-county-medipally-yacharam',
+    name: 'Elite Future County',
+    subtitle: 'DTCP & TG RERA Gated Township in Medipally, Bharat Future City',
+    category: 'Open Plots',
+    status: 'Ongoing',
+    developer: 'SGD Developers',
+    location: 'Medipally, Yacharam, Bharat Future City',
+    corridor: 'Bharat Future City',
+    approvalAuthority: 'DTCP',
+    approvalCode: 'DTCP L.P. No. 230/2021/H',
+    reraNumber: 'TG RERA: P02400006514',
+    bankLoan: 'Bank Loan Available',
+    basicPrice: 16000,
+    priceDisplay: '₹16,000*',
+    priceUnitLabel: 'per Sq. Yard',
+    totalArea: '28 Acres',
+    totalUnits: '326 Residential Plots',
+    plotSizes: '150 – 333 Sq. Yards',
+    roadWidths: '33 ft & 40 ft Blacktop & Paver Roads',
+    heroImage: BRAND_ASSETS.eliteCountyArch,
+    brochureImage: '/assets/aistudio/IMG-20261210-WA0008_13cd61c1.jpg',
+    galleryImages: [
+      {
+        src: BRAND_ASSETS.eliteCountyArch,
+        caption: 'Elite Future County Monumental Entrance Arch at Medipally, Yacharam',
+        alt: 'Elite Future County plots in Bharat Future City Yacharam Medipally entrance',
+      },
+      {
+        src: BRAND_ASSETS.droneOverview,
+        caption: 'Aerial Drone Panorama of Completed 28-Acre Blacktop Layout',
+        alt: 'Aerial drone view of DTCP and RERA approved plots in Hyderabad Yacharam',
+      },
+      {
+        src: BRAND_ASSETS.droneAmenity,
+        caption: 'Central Amenity Park, Gazebo & Overhead Water Tank',
+        alt: 'Park gazebo and overhead water tank at Elite Future County Medipally Yacharam',
+      },
+      {
+        src: BRAND_ASSETS.corridorAi,
+        caption: 'Bharat Future City Regional Growth Corridor',
+        alt: 'Hyderabad expressway and Future City growth corridor aerial view',
+      },
+    ],
+    summary:
+      'Spanning 28 acres with 326 clear-title plots at Medipally, Yacharam inside Telangana’s Bharat Future City zone, Elite Future County features completed blacktop roads, overhead water storage, landscaped parks, and verified DTCP (L.P. No. 230/2021/H) & TG RERA (P02400006514) approvals.',
+    overviewParagraphs: [
+      'Elite Future County by SGD Developers is an established 28-acre gated open-plot venture with 326 Vaastu-compliant residential plots located in Medipally, Yacharam Mandal, Bharat Future City.',
+      'Backed by DTCP Layout Permit (L.P. No. 230/2021/H) and TG RERA (P02400006514), the community is physically developed with completed blacktop and CC roads, footpaths, paver-block main avenues, underground drainage, street lighting, full avenue compound wall, overhead water tank with individual plot pipelines, children’s play park, and jogging tracks.',
+      'Enjoy direct access to the 8-Lane Nagarjuna Sagar Highway, the 330 ft Ratan Tata Greenfield Road, S7 Radial Road, and Bharat Future City’s upcoming university and clean-tech employment zones.',
+    ],
+    highlights: [
+      '28 Acres, 326 Plots — DTCP L.P. No. 230/2021/H & TG RERA P02400006514 verified layout',
+      'Completed BT roads, grand entrance arch, street lighting, overhead water tank & park gazebo',
+      'Close to 8-Lane Nagarjuna Sagar Highway, 330 ft Ratan Tata Greenfield Road & Future City',
+      '100% Vaastu layout with bank loan availability (Mortgage plots not for sale)',
+    ],
+    highlightCards: [
+      { title: '28 Acres, 326 Plots', detail: 'Developed layout in Medipally, Yacharam', icon: 'area' },
+      { title: 'DTCP Approved', detail: 'L.P. No. 230/2021/H', icon: 'approval' },
+      { title: 'TG RERA Approved', detail: 'RERA No: P02400006514', icon: 'rera' },
+      { title: 'Finished Roads', detail: '33 ft & 40 ft Blacktop & CC Roads', icon: 'roads' },
+      { title: 'Plot Sizes', detail: '150 to 333 Sq. Yards', icon: 'sizes' },
+      { title: 'Direct Price', detail: '₹16,000* per Sq. Yard', icon: 'price' },
+      { title: 'Bank Loan Ready', detail: 'Clear Title & Spot Registration', icon: 'facing' },
+      { title: 'Parks & Gazebo', detail: 'Landscaped Gardens & Play Zones', icon: 'clubhouse' },
+    ],
+    specifications: [
+      { label: 'Developer', value: 'SGD Developers' },
+      { label: 'Total Area', value: '28 Acres (326 Plots)' },
+      { label: 'Approval Authority', value: 'DTCP Telangana' },
+      { label: 'Layout Permit Number', value: 'DTCP L.P. No. 230/2021/H' },
+      { label: 'TG RERA Registration', value: 'P02400006514' },
+      { label: 'Property Type', value: 'Open Plots · Gated Township' },
+      { label: 'Location', value: 'Medipally, Yacharam, Bharat Future City' },
+      { label: 'Status', value: 'Ongoing · Ready Civil Infrastructure' },
+    ],
+    amenities: [
+      'Monumental Entrance Arch with Security Gate',
+      'Blacktop & CC Roads with Footpaths',
+      'Underground Drainage System',
+      'Electricity Supply with LED Street Lights',
+      'Overhead Water Tank & Pipeline to Every Plot',
+      'Full Avenue Compound Wall',
+      'Children’s Play Area & Landscaped Park Gazebo',
+      'Walking / Jogging Tracks & Rainwater Harvesting',
+    ],
+    connectivity: [
+      { landmark: 'Bharat Future City Hub (Yacharam)', time: '5 Mins' },
+      { landmark: '8-Lane Nagarjuna Sagar Highway', time: '8 Mins' },
+      { landmark: '330 ft Ratan Tata Greenfield Road', time: '10 Mins' },
+      { landmark: 'ORR Exit 12 & Exit 13', time: '22 Mins' },
+    ],
+    neighbourhood: [
+      { landmark: '8-Lane Nagarjuna Sagar Highway', distance: '8 mins', category: 'Transport' },
+      { landmark: '330 ft Ratan Tata Greenfield Road', distance: '10 mins', category: 'Transport' },
+      { landmark: 'ORR Exit 12 & Exit 13', distance: '22 mins', category: 'Transport' },
+      { landmark: 'Bharat Future City (4th City) Hub', distance: '5 mins', category: 'Workplaces' },
+      { landmark: 'Medipally Town & Police Station', distance: '4 mins', category: 'Workplaces' },
+      { landmark: 'Young India Skills University Corridor', distance: '12 mins', category: 'Education' },
+      { landmark: 'Ibrahimpatnam Educational Belt', distance: '15 mins', category: 'Education' },
+      { landmark: 'Wonderla Amusement Park', distance: '25 mins', category: 'Entertainment' },
+    ],
+    mapQuery: 'Elite Future County, Medipally, Yacharam, Telangana',
+    extraCharges: [
+      { label: 'East Facing', amount: 300, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: '40 Feet East Facing', amount: 500, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: '40 Feet Road Facing', amount: 300, unit: 'Per Sq.Yd', category: 'road' },
+      { label: 'Any Corner (S/E, S/W, N/W) 33 Ft Road', amount: 500, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: '40 Feet Any Corner (S/E, S/W, N/W)', amount: 700, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: 'North East Facing 33 Ft Road', amount: 750, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: '40 Feet North East Facing', amount: 1000, unit: 'Per Sq.Yd', category: 'facing' },
+      { label: 'Bank Loan', amount: 500, unit: 'Per Sq.Yd', category: 'finance' },
+      { label: 'Corpus Fund', amount: 100, unit: 'Per Sq.Yd', category: 'fund' },
+    ],
+    note: 'Mortgage plots are not for sale.',
+    targetKeyword: 'DTCP & RERA Approved Plots in Hyderabad',
+  },
+  {
     id: 'sgd-elevate',
     slug: 'sgd-elevate-ramdaspally-orr-exit-12',
     name: 'SGD Elevate',
-    subtitle: 'HMDA & TG RERA Gated Plots at Bongulooru Junction',
-    location: 'Ramdaspally, ORR Exit No 12, Bongulooru Junction',
+    subtitle: 'HMDA & TG RERA Gated Plots at Bongulooru Junction, ORR Exit 12',
+    category: 'Open Plots',
+    status: 'Ongoing',
+    developer: 'SGD Developers',
+    location: 'Ramdaspally, ORR Exit No. 12, Bongulooru Junction',
     corridor: 'ORR Exit 12',
     approvalAuthority: 'HMDA',
     approvalCode: 'HMDA Approved Layout',
     reraNumber: 'TG RERA Registered',
     bankLoan: 'Bank Loan Available',
     basicPrice: 21000,
-    plotSizes: '150 – 350 Sq.Yds',
+    priceDisplay: '₹21,000*',
+    priceUnitLabel: 'per Sq. Yard',
+    totalArea: 'Gated Villa Plotted Estate',
+    totalUnits: 'Ready-for-Registration Plots',
+    plotSizes: '150 – 350 Sq. Yards',
     roadWidths: '40 ft & 100 ft Road Facing Options',
     heroImage: BRAND_ASSETS.siteCcRoad3,
     brochureImage: '/assets/aistudio/IMG-20261210-WA0011_b75c232e.jpg',
     galleryImages: [
       {
         src: BRAND_ASSETS.siteCcRoad3,
-        caption: 'Wide Concrete Avenues & Demarcated Plots',
+        caption: 'Wide Concrete Avenues & Demarcated Plots at Ramdaspally',
         alt: 'SGD Elevate luxury gated community plots near ORR Exit 12 Ramdaspally',
       },
       {
@@ -170,12 +525,46 @@ export const PROJECTS: ProjectVenture[] = [
       },
     ],
     summary:
-      'Located at Ramdaspally right near ORR Exit 12 and Bongulooru Junction, SGD Elevate combines fast-appreciating South-East Hyderabad connectivity with a fully developed HMDA & TG RERA gated layout ready for immediate registration and villa construction.',
+      'Located at Ramdaspally just minutes from ORR Exit No. 12 and Bongulooru Junction, SGD Elevate combines fast-appreciating South-East Hyderabad connectivity with a fully developed HMDA & TG RERA gated layout priced from ₹21,000* per Sq. Yard.',
+    overviewParagraphs: [
+      'SGD Elevate by SGD Developers is strategically positioned at Ramdaspally, right beside Bongulooru Junction and ORR Exit No. 12—offering seamless highway access toward Adibatla Aerospace SEZ, Kongara Kalan Foxconn Hardware Park, and Shamshabad Airport.',
+      'Priced at ₹21,000* per Sq. Yard with full HMDA & TG RERA compliance, the estate features finished cement concrete avenues, 40 ft & 100 ft road-facing plot selections, underground stormwater drainage, full perimeter compound wall, and bank loan eligibility.',
+    ],
     highlights: [
-      'HMDA Approved & TG RERA compliant open plots at Ramdaspally ORR Exit 12',
+      'HMDA Approved & TG RERA compliant open plots at Ramdaspally ORR Exit No. 12',
       'Choice of 40-feet and 100-feet road facing premium residential plots',
       'Full compound wall, avenue plantation, and underground stormwater drains',
       'High rental and resale demand driven by Kongara Kalan & Adibatla IT parks',
+    ],
+    highlightCards: [
+      { title: 'Prime ORR Exit 12', detail: 'Ramdaspally, Bongulooru Junction', icon: 'area' },
+      { title: 'HMDA Approved', detail: 'Verified Statutory Layout', icon: 'approval' },
+      { title: 'TG RERA Registered', detail: 'Clear Title & Instant Registration', icon: 'rera' },
+      { title: 'Wide Road Access', detail: '40 ft & 100 ft Road Frontage', icon: 'roads' },
+      { title: 'Plot Sizes', detail: '150 to 350 Sq. Yards', icon: 'sizes' },
+      { title: 'Direct Price', detail: '₹21,000* per Sq. Yard', icon: 'price' },
+      { title: 'Bank Loan Facility', detail: 'Leading Bank Approvals Ready', icon: 'facing' },
+      { title: 'Ready Civil Works', detail: 'Finished CC Roads & Drains', icon: 'clubhouse' },
+    ],
+    specifications: [
+      { label: 'Developer', value: 'SGD Developers' },
+      { label: 'Location', value: 'Ramdaspally, ORR Exit No. 12, Bongulooru Junction' },
+      { label: 'Approval Authority', value: 'HMDA & TG RERA' },
+      { label: 'Property Type', value: 'Open Plots · Gated Community' },
+      { label: 'Status', value: 'Ongoing · Ready for Registration' },
+      { label: 'Plot Sizes', value: '150 – 350 Sq. Yards' },
+      { label: 'Road Widths', value: '40 ft & 100 ft Road Facing Options' },
+      { label: 'Financing', value: 'Bank Loan Available' },
+    ],
+    amenities: [
+      'Secured Entrance Gate & 24/7 Watch',
+      'Finished Cement Concrete (CC) Internal Roads',
+      'Underground Drainage & Stormwater Lines',
+      'Electricity Network & Street Lighting',
+      'Water Supply Pipeline to Plots',
+      'Full Perimeter Compound Wall',
+      'Avenue Palm Plantation & Kerb Stones',
+      '100% Vaastu-Compliant Plot Grid',
     ],
     connectivity: [
       { landmark: 'Bongulooru ORR Exit 12', time: '4 Mins' },
@@ -183,6 +572,17 @@ export const PROJECTS: ProjectVenture[] = [
       { landmark: 'Adibatla Aerospace Hub', time: '10 Mins' },
       { landmark: 'LB Nagar Metro Station', time: '25 Mins' },
     ],
+    neighbourhood: [
+      { landmark: 'Bongulooru ORR Exit No. 12', distance: '4 mins', category: 'Transport' },
+      { landmark: 'LB Nagar Metro Station', distance: '25 mins', category: 'Transport' },
+      { landmark: 'RGIA Shamshabad Airport', distance: '22 mins', category: 'Transport' },
+      { landmark: 'Foxconn Hardware Park (Kongara Kalan)', distance: '8 mins', category: 'Workplaces' },
+      { landmark: 'TCS Adibatla & Aerospace SEZ', distance: '10 mins', category: 'Workplaces' },
+      { landmark: 'Ranga Reddy District Collectorate', distance: '10 mins', category: 'Workplaces' },
+      { landmark: 'Wonderla Amusement Park', distance: '11 mins', category: 'Entertainment' },
+      { landmark: 'International Schools near Bongloor', distance: '6 mins', category: 'Education' },
+    ],
+    mapQuery: 'Ramdaspally, Ibrahimpatnam, Rangareddy, Telangana',
     extraCharges: [
       { label: 'East Facing', amount: 300, unit: 'Per Sq.Yd', category: 'facing' },
       { label: 'Any Corner (SE, SW, NW)', amount: 500, unit: 'Per Sq.Yd', category: 'facing' },
@@ -197,159 +597,646 @@ export const PROJECTS: ProjectVenture[] = [
     ],
     targetKeyword: 'Luxury Gated Community Plots near ORR Exit 12',
   },
+];
+
+/**
+ * Extended Curated Hyderabad Portfolio (Commercial Spaces, Luxury Villas & High-Rise Apartments)
+ * Synchronized with exact locations, approvals, pricing & connectivity from our Hyderabad listings
+ */
+export const EXTENDED_PORTFOLIO: ProjectVenture[] = [
   {
-    id: 'elite-future-county',
-    slug: 'elite-future-county-bharat-future-city-yacharam',
-    name: 'Elite Future County',
-    subtitle: 'DTCP & TG RERA Gated Township in Bharat Future City',
-    location: 'Bharat Future City @ Yacharam, Hyderabad',
-    corridor: 'Bharat Future City',
-    approvalAuthority: 'DTCP',
-    approvalCode: 'DTCP L.P. No. 230/2021/H',
-    reraNumber: 'TG RERA: P02400006514',
-    bankLoan: 'Bank Loan Available',
-    basicPrice: 16000,
-    plotSizes: '150 – 333 Sq.Yds',
-    roadWidths: '33 ft & 40 ft Blacktop Roads',
-    heroImage: BRAND_ASSETS.eliteCountyArch,
-    brochureImage: '/assets/aistudio/IMG-20261210-WA0008_13cd61c1.jpg',
+    id: 'myron-mall',
+    slug: 'myron-mall-bachupally-hyderabad',
+    name: 'Myron Mall',
+    subtitle: 'HMDA & RERA Approved Commercial Mall & Multiplex with Day-One Rental Income',
+    category: 'Commercial Spaces',
+    status: 'Upcoming',
+    developer: 'Myron Homes',
+    location: 'Bachupally, Hyderabad',
+    corridor: 'West Hyderabad',
+    approvalAuthority: 'HMDA',
+    approvalCode: 'HMDA Approved Commercial Mall',
+    reraNumber: 'TG RERA: P02200011011',
+    bankLoan: 'Commercial Investment Plan Available',
+    basicPrice: 0,
+    priceDisplay: '₹15,500 – ₹18,000',
+    priceUnitLabel: 'per Sq. Ft **',
+    totalArea: '5 acres',
+    totalUnits: 'LG + UG + 7 Floors · Min. 1,000 Sq. Ft',
+    plotSizes: '1000 – 1000 sq.yd · Min. Investment 1,000 Sq. Ft',
+    roadWidths: '200-ft road facing, 5 min to ORR',
+    heroImage: BRAND_ASSETS.myronMallFacade,
+    brochureImage: BRAND_ASSETS.myronMallSiteView,
+    floorPlanImage: BRAND_ASSETS.myronMallSiteView,
+    floorPlanLabel: 'Site View — Miyapur to Gandimaisamma Road Entry, Exit & Driveway Layout',
     galleryImages: [
       {
-        src: BRAND_ASSETS.eliteCountyArch,
-        caption: 'Elite Future County Monumental Entrance Arch',
-        alt: 'Elite Future County plots in Bharat Future City Yacharam entrance',
+        src: BRAND_ASSETS.myronMallFacade,
+        caption: 'Myron Mall & Myron Cinemas — 200-ft Road Frontage Exterior Elevation',
+        alt: 'Myron Mall Bachupally Hyderabad exterior architectural facade',
       },
       {
-        src: BRAND_ASSETS.droneOverview,
-        caption: 'Aerial Drone Panorama of Completed Blacktop Layout',
-        alt: 'Aerial drone view of DTCP and RERA approved plots in Hyderabad Yacharam',
+        src: BRAND_ASSETS.myronMallSiteView,
+        caption: 'Site View — Miyapur to Gandimaisamma Road Entry, Exit & Driveway Layout',
+        alt: 'Myron Mall Bachupally official site view and floor plan layout',
       },
       {
-        src: BRAND_ASSETS.droneAmenity,
-        caption: 'Central Amenity Park, Gazebo & Overhead Water Tank',
-        alt: 'Park gazebo and overhead water tank at Elite Future County Yacharam',
+        src: BRAND_ASSETS.myronMallRetail,
+        caption: 'Upper Ground Retail — Grand Multi-Level Shopping Atrium',
+        alt: 'Myron Mall Bachupally upper ground retail atrium interior',
       },
+      {
+        src: BRAND_ASSETS.myronMallCinema,
+        caption: 'Myron Cinemas — Luxury Multiplex Lounge & Concession Hall',
+        alt: 'Myron Mall Bachupally multiplex cinema lobby interior',
+      },
+    ],
+    summary:
+      'Built across 5 acres in Bachupally in an LG + UG + 7 floor structure, Myron Mall is an HMDA approved, RERA registered (P02200011011) commercial mall and multiplex project offering day-one rental income at ₹80/sq.ft/month (₹80,000/month on 1,000 sq.ft.).',
+    overviewParagraphs: [
+      'Myron Mall is a large commercial mall and multiplex project in Bachupally, Hyderabad, developed by Myron Homes. Built across 5 acres in an LG + UG + 7 floor structure, it is an HMDA approved, RERA registered project (RERA No. P02200011011) for investors looking at commercial space for sale in Bachupally. Space is offered from ₹15,500 per sq. ft up to ₹18,000 per sq. ft, with a minimum investment of 1,000 sq. ft.',
+      'The developer is offering rental income from day one at ₹80 per sq. ft per month, which works out to ₹80,000 per month on 1,000 sq. ft. For buyers comparing retail shops in Bachupally and mall investment options in Hyderabad, this shows the monthly rental income the developer is offering before the mall opens.',
+      "The mall is planned around shopping and entertainment, with multiplex cinemas, food courts and premium restaurants, gaming zones, electronics and home décor stores, lifestyle stores, a salon and spa, groceries and supermarkets, and EV charging stations. Location is a strong point. The mall faces a 200-ft road, sits opposite Dr. Reddy's Laboratories, and is about 5 minutes from the ORR, 9 minutes from Miyapur Metro, 15 minutes from Hitech City and 20 minutes from Gachibowli. If you are looking for commercial property in Bachupally with strong road and metro connectivity, Myron Mall is worth a visit. Speak to the SGD Prime Properties team to check current availability.",
+    ],
+    highlights: [
+      'HMDA approved project registered under RERA No. P02200011011 across 5 acres (LG + UG + 7 floors)',
+      'Rental income from day one at ₹80 per sq. ft per month (₹80,000 per month on 1,000 sq. ft.)',
+      "Prime frontage on a 200-ft road directly opposite Dr. Reddy's Laboratories, Bachupally",
+      '5 minutes to ORR, 9 minutes to Miyapur Metro, 15 minutes to Hitech City & 20 minutes to Gachibowli',
+    ],
+    highlightCards: [
+      {
+        title: 'HMDA & RERA Approved',
+        detail: 'HMDA approved project registered under RERA No. P02200011011.',
+        icon: 'rera',
+      },
+      {
+        title: '5-Acre Mall & Multiplex',
+        detail: 'A large commercial development in Bachupally with LG + UG + 7 floors.',
+        icon: 'area',
+      },
+      {
+        title: 'Rental Income from Day One',
+        detail: 'Rental income offered at ₹80 per sq. ft per month, or ₹80,000 per month on 1,000 sq. ft.',
+        icon: 'price',
+      },
+      {
+        title: 'Shopping & Entertainment',
+        detail: 'Multiplex cinemas, food courts, gaming zones, lifestyle stores, supermarkets and more.',
+        icon: 'clubhouse',
+      },
+      {
+        title: '200-ft Road Facing',
+        detail: "Prime frontage on a 200-ft road, opposite Dr. Reddy's Laboratories.",
+        icon: 'roads',
+      },
+      {
+        title: 'Connected to ORR, Metro & IT Hubs',
+        detail: '5 minutes to ORR, 9 minutes to Miyapur Metro and 15 minutes to Hitech City.',
+        icon: 'facing',
+      },
+    ],
+    specifications: [
+      { label: 'Developer', value: 'Myron Homes' },
+      { label: 'Total Area', value: '5 acres' },
+      { label: 'Approval Authority', value: 'HMDA' },
+      { label: 'Property Type', value: 'Commercial Spaces' },
+      { label: 'Location', value: 'Bachupally, Hyderabad' },
+      { label: 'Status', value: 'Upcoming' },
+      { label: 'Plot Area', value: '1000 – 1000 sq.yd' },
+      { label: 'Floors', value: 'LG + UG + 7 Floors' },
+      { label: 'Minimum Investment', value: '1,000 Sq. Ft' },
+      { label: 'Connectivity', value: '200-ft road facing, 5 min to ORR' },
+      { label: 'RERA Registration Number', value: 'P02200011011' },
+    ],
+    amenities: [
+      'Multiplex Cinemas',
+      'Food Courts & Premium Restaurants',
+      'Gaming Zones',
+      'Electronics & Home Décor Stores',
+      'Lifestyle Stores',
+      'Salon & Spa',
+      'Groceries & Supermarkets',
+      'EV Charging Stations',
+    ],
+    connectivity: [
+      { landmark: '200-ft Road (Mall Frontage)', time: 'Facing' },
+      { landmark: "Dr. Reddy's Laboratories", time: 'Opposite' },
+      { landmark: 'Outer Ring Road (ORR)', time: '5 min' },
+      { landmark: 'Miyapur Metro', time: '9 min' },
+    ],
+    neighbourhood: [
+      { landmark: '200-ft Road (Mall Frontage)', distance: 'Facing', category: 'Transport' },
+      { landmark: "Dr. Reddy's Laboratories", distance: 'Opposite', category: 'Workplaces' },
+      { landmark: 'Outer Ring Road (ORR)', distance: '5 min', category: 'Transport' },
+      { landmark: 'Miyapur Metro', distance: '9 min', category: 'Transport' },
+      { landmark: 'Hitech City', distance: '15 min', category: 'Workplaces' },
+      { landmark: 'Gachibowli', distance: '20 min', category: 'Workplaces' },
+    ],
+    mapQuery: "Myron Mall, opp. to Dr. Reddy's Laboratories Ltd-2, Bachupally, Hyderabad, Telangana 500118",
+    extraCharges: [],
+    note: 'Minimum investment block: 1,000 Sq. Ft with day-one rental return of ₹80/sq.ft/month.',
+    targetKeyword: 'Commercial Spaces in Bachupally Hyderabad',
+  },
+  {
+    id: 'golden-leaf',
+    slug: 'golden-leaf-villas-turkayamjal-orr-exit-12',
+    name: 'Golden Leaf',
+    subtitle: 'Ready-to-Move 3 & 4 BHK Duplex & Triplex Villas near ORR Exit 12',
+    category: 'Villas',
+    status: 'Ready to Move',
+    developer: 'APR Group',
+    location: 'Turkayamjal, Bongloor, ORR Exit 12, Hyderabad',
+    corridor: 'ORR Exit 12',
+    approvalAuthority: 'HMDA',
+    approvalCode: 'HMDA Approved Gated Villa Township',
+    reraNumber: 'TG RERA: P02400006219',
+    bankLoan: 'Approved Bank Loans Available',
+    basicPrice: 0,
+    priceDisplay: '₹1.42 Cr*',
+    priceUnitLabel: 'onwards',
+    totalArea: '45+ Acres',
+    totalUnits: '548+ Duplex & Triplex Villas',
+    plotSizes: '150 – 200 Sq. Yards · 1,775 – 3,285 Sq. Ft.',
+    roadWidths: 'Wide Internal Concrete Villa Avenues',
+    heroImage: BRAND_ASSETS.villaAi,
+    galleryImages: [
+      {
+        src: BRAND_ASSETS.villaAi,
+        caption: 'Golden Leaf — Ready-to-Move Duplex & Triplex Villas at Turkayamjal',
+        alt: 'Golden Leaf villas Turkayamjal Bongloor ORR Exit 12 Hyderabad',
+      },
+      {
+        src: BRAND_ASSETS.twilightPromenadeAi,
+        caption: '45+ Acre Gated Palm-Lined Villa Community near ORR Exit 12',
+        alt: 'Gated luxury villa avenues at Turkayamjal Hyderabad',
+      },
+      {
+        src: BRAND_ASSETS.clubhouseAi,
+        caption: 'Community Clubhouse, Swimming Pool & Landscaped Parks',
+        alt: 'Luxury clubhouse and swimming pool at Golden Leaf villas',
+      },
+    ],
+    summary:
+      'Spread across 45+ acres at Turkayamjal, Bongloor near ORR Exit 12, Golden Leaf features 548+ ready-to-move 3 & 4 BHK Duplex and Triplex G+2 villas (1,775 – 3,285 Sq. Ft.) with HMDA & TG RERA (P02400006219) approvals starting at ₹1.42 Cr* onwards.',
+    overviewParagraphs: [
+      'Golden Leaf is a grand 45+ acre ready-to-move gated villa township located in Turkayamjal, Bongloor right near ORR Exit No. 12 in South-East Hyderabad.',
+      'Comprising 548+ spacious 3 & 4 BHK Duplex and Triplex villas built on 150 to 200 Sq. Yard plots (1,775 – 3,285 Sq. Ft. built-up area), the community delivers immediate possession with HMDA approval and TG RERA registration (P02400006219).',
+    ],
+    highlights: [
+      '45+ Acres gated community with 548+ Ready-to-Move 3 & 4 BHK Duplex & Triplex Villas',
+      'Plot sizes 150 – 200 Sq. Yards with 1,775 – 3,285 Sq. Ft. G+2 built-up area',
+      'HMDA Approved & TG RERA Registered (P02400006219)',
+      'Prime Turkayamjal – Bongloor location minutes from ORR Exit 12 & TCS Adibatla',
+    ],
+    highlightCards: [
+      { title: '45+ Acres Township', detail: '548+ Duplex & Triplex Villas', icon: 'area' },
+      { title: 'Ready to Move', detail: 'Immediate Possession Available', icon: 'approval' },
+      { title: 'TG RERA Approved', detail: 'RERA No: P02400006219', icon: 'rera' },
+      { title: 'Villa Sizes', detail: '1,775 – 3,285 Sq. Ft. (3 & 4 BHK)', icon: 'sizes' },
+      { title: 'Starting Price', detail: '₹1.42 Cr* onwards', icon: 'price' },
+      { title: 'ORR Exit 12 Access', detail: 'Turkayamjal – Bongloor Junction', icon: 'roads' },
+    ],
+    specifications: [
+      { label: 'Property Type', value: 'Duplex & Triplex Villas (3 & 4 BHK, G+2)' },
+      { label: 'Total Area', value: '45+ Acres (548+ Villas)' },
+      { label: 'Approval Authority', value: 'HMDA' },
+      { label: 'TG RERA Registration', value: 'P02400006219' },
+      { label: 'Plot Area', value: '150 – 200 Sq. Yards' },
+      { label: 'Built-Up Area', value: '1,775 – 3,285 Sq. Ft.' },
+      { label: 'Location', value: 'Turkayamjal, Bongloor, ORR Exit 12, Hyderabad' },
+      { label: 'Status', value: 'Ready to Move' },
+    ],
+    amenities: [
+      'Grand Multi-Level Clubhouse & Banquet Hall',
+      'Swimming Pool & Gymnasium',
+      'Landscaped Central Parks & Jogging Tracks',
+      'Children’s Play Zones & Indoor Games',
+      'Underground Utilities & Power Backup',
+      '24/7 Gated Security with CCTV',
+    ],
+    connectivity: [
+      { landmark: 'Bongloor ORR Exit 12', time: '5 Mins' },
+      { landmark: 'TCS Adibatla SEZ', time: '10 Mins' },
+      { landmark: 'LB Nagar Metro Station', time: '15 Mins' },
+      { landmark: 'RGIA Shamshabad Airport', time: '22 Mins' },
+    ],
+    neighbourhood: [
+      { landmark: 'Bongloor ORR Exit No. 12', distance: '5 mins', category: 'Transport' },
+      { landmark: 'LB Nagar Metro Station', distance: '15 mins', category: 'Transport' },
+      { landmark: 'RGIA Shamshabad Airport', distance: '22 mins', category: 'Transport' },
+      { landmark: 'TCS Adibatla & Aerospace SEZ', distance: '10 mins', category: 'Workplaces' },
+      { landmark: 'Wonderla Amusement Park', distance: '12 mins', category: 'Entertainment' },
+      { landmark: 'Delhi Public School & Sloka School', distance: '8 mins', category: 'Education' },
+    ],
+    mapQuery: 'Turkayamjal, Bongloor, ORR Exit 12, Hyderabad, Telangana',
+    extraCharges: [],
+    targetKeyword: 'Luxury Gated Community Plots near ORR Exit 12',
+  },
+  {
+    id: 'serene-patancheru',
+    slug: 'serene-villas-chitkul-patancheru',
+    name: 'Serene',
+    subtitle: '31-Acre Gated 3 & 4 BHK Duplex & Triplex Villas in Chitkul, Patancheru',
+    category: 'Villas',
+    status: 'Under Construction',
+    developer: 'APR Group',
+    location: 'Chitkul, Patancheru, Hyderabad',
+    corridor: 'West Hyderabad',
+    approvalAuthority: 'HMDA',
+    approvalCode: 'HMDA Approved Villa Community',
+    reraNumber: 'TG RERA: P01100009653',
+    bankLoan: 'Approved Bank Loans Available',
+    basicPrice: 0,
+    priceDisplay: '₹1.44 Cr*',
+    priceUnitLabel: 'Onwards',
+    totalArea: '31 Acres',
+    totalUnits: '489 Duplex & Triplex Villas',
+    plotSizes: '150 – 220 Sq. Yards · 1,900 – 3,530 Sq. Ft.',
+    roadWidths: 'Wide Tree-Lined Internal Villa Roads',
+    heroImage: BRAND_ASSETS.twilightPromenadeAi,
+    galleryImages: [
+      {
+        src: BRAND_ASSETS.twilightPromenadeAi,
+        caption: 'Serene — 31-Acre Contemporary Duplex & Triplex Villa Enclave',
+        alt: 'Serene villas Chitkul Patancheru Hyderabad',
+      },
+      {
+        src: BRAND_ASSETS.villaAi,
+        caption: 'Spacious 3 & 4 BHK Architecture with Private Gardens',
+        alt: 'Duplex and triplex luxury villas in Patancheru Hyderabad',
+      },
+      {
+        src: BRAND_ASSETS.clubhouseAi,
+        caption: 'Exclusive Resident Clubhouse & Pool Deck',
+        alt: 'Clubhouse facilities at Serene Patancheru',
+      },
+    ],
+    summary:
+      'Spanning 31 acres in Chitkul, Patancheru, Serene offers 489 spacious 3 & 4 BHK Duplex and Triplex villas (1,900 – 3,530 Sq. Ft. on 150 – 220 Sq. Yard plots) with HMDA & TG RERA (P01100009653) approvals starting at ₹1.44 Cr* Onwards.',
+    overviewParagraphs: [
+      'Serene is a 31-acre HMDA & TG RERA approved (P01100009653) gated villa community at Chitkul, Patancheru, offering 489 thoughtfully planned 3 & 4 BHK Duplex and Triplex residences.',
+      'Enjoy swift connectivity to ORR Exit 3 (Patancheru / Muthangi), Kollur IT corridor, and West Hyderabad’s premier international schools while living inside a lush, low-density villa sanctuary.',
+    ],
+    highlights: [
+      '31 Acres gated community featuring 489 Duplex & Triplex 3 & 4 BHK Villas',
+      'Plot sizes 150 – 220 Sq. Yards · Built-up area 1,900 – 3,530 Sq. Ft.',
+      'HMDA Approved & TG RERA Registered (P01100009653)',
+      'Fast ORR Exit 3 access toward Financial District & Gachibowli',
+    ],
+    highlightCards: [
+      { title: '31 Acres Enclave', detail: '489 Duplex & Triplex Villas', icon: 'area' },
+      { title: 'HMDA Approved', detail: 'Gated Villa Master Plan', icon: 'approval' },
+      { title: 'TG RERA Approved', detail: 'RERA No: P01100009653', icon: 'rera' },
+      { title: 'Villa Configurations', detail: '1,900 – 3,530 Sq. Ft. (3 & 4 BHK)', icon: 'sizes' },
+      { title: 'Starting Price', detail: '₹1.44 Cr* Onwards', icon: 'price' },
+      { title: 'West Corridor', detail: 'Chitkul, Patancheru near ORR', icon: 'roads' },
+    ],
+    specifications: [
+      { label: 'Property Type', value: 'Duplex & Triplex Villas (3 & 4 BHK)' },
+      { label: 'Total Area', value: '31 Acres (489 Villas)' },
+      { label: 'Approval Authority', value: 'HMDA' },
+      { label: 'TG RERA Registration', value: 'P01100009653' },
+      { label: 'Plot Area', value: '150 – 220 Sq. Yards' },
+      { label: 'Built-Up Area', value: '1,900 – 3,530 Sq. Ft.' },
+      { label: 'Location', value: 'Chitkul, Patancheru, Hyderabad' },
+      { label: 'Status', value: 'Under Construction' },
+    ],
+    amenities: [
+      'Designer Clubhouse & Fitness Studio',
+      'Swimming Pool & Kids Pool',
+      'Multi-Purpose Sports Courts',
+      'Landscaped Gardens & Amphitheatre',
+      '24/7 Security with Boom Barriers',
+      'Underground Cabling & Solar Street Lights',
+    ],
+    connectivity: [
+      { landmark: 'ORR Exit 3 (Muthangi)', time: '7 Mins' },
+      { landmark: 'Patancheru Town & Bus Hub', time: '8 Mins' },
+      { landmark: 'Financial District & Gachibowli', time: '25 Mins' },
+      { landmark: 'BHEL & Lingampally', time: '18 Mins' },
+    ],
+    neighbourhood: [
+      { landmark: 'ORR Exit 3 (Muthangi / Patancheru)', distance: '7 mins', category: 'Transport' },
+      { landmark: 'Lingampally MMTS Station', distance: '18 mins', category: 'Transport' },
+      { landmark: 'Financial District & Wipro Circle', distance: '25 mins', category: 'Workplaces' },
+      { landmark: 'ICRISAT & Industrial Hub', distance: '10 mins', category: 'Workplaces' },
+      { landmark: 'Gaudium & Samashti International Schools', distance: '12 mins', category: 'Education' },
+    ],
+    mapQuery: 'Chitkul, Patancheru, Hyderabad, Telangana',
+    extraCharges: [],
+    targetKeyword: 'Villas in Patancheru Hyderabad',
+  },
+  {
+    id: 'higheria-patancheru',
+    slug: 'higheria-apartments-apr-nagar-patancheru',
+    name: 'Higheria',
+    subtitle: 'Ready-to-Move 2 & 3 BHK High-Rise Apartments in APR Nagar, Patancheru',
+    category: 'High-Rise Apartments',
+    status: 'Ready to Move',
+    developer: 'APR Group',
+    location: 'APR Nagar, Patancheru, Hyderabad',
+    corridor: 'West Hyderabad',
+    approvalAuthority: 'HMDA',
+    approvalCode: 'HMDA Approved High-Rise Community',
+    reraNumber: 'TG RERA: P01100003535',
+    bankLoan: 'Approved Bank Loans Available',
+    basicPrice: 0,
+    priceDisplay: '₹67 Lakh*',
+    priceUnitLabel: 'onwards',
+    totalArea: '7 Acres',
+    totalUnits: '730 Apartments · 6 Towers (C + G + 10)',
+    plotSizes: '2 BHK (1,150–1,280 Sq.Ft) · 3 BHK (1,475–1,710 Sq.Ft)',
+    roadWidths: 'Gated 7-Acre Community with Podium Parks',
+    heroImage: BRAND_ASSETS.corridorAi,
+    galleryImages: [
       {
         src: BRAND_ASSETS.corridorAi,
-        caption: 'Bharat Future City Regional Growth Corridor',
-        alt: 'Hyderabad expressway and Future City growth corridor aerial view',
+        caption: 'Higheria — 6 Modern High-Rise Towers across 7 Acres in APR Nagar',
+        alt: 'Higheria ready to move apartments APR Nagar Patancheru Hyderabad',
+      },
+      {
+        src: BRAND_ASSETS.clubhouseAi,
+        caption: 'Clubhouse, Swimming Pool & Landscaped Open Lawns',
+        alt: 'Higheria Patancheru gated apartment amenities',
+      },
+      {
+        src: BRAND_ASSETS.vipLoungeAi,
+        caption: 'Grand Entrance Lobby & Indoor Resident Lounge',
+        alt: 'Higheria luxury resident lounge Hyderabad',
       },
     ],
     summary:
-      'Strategically placed inside Telangana’s flagship Bharat Future City growth zone at Yacharam, Elite Future County offers fully laid blacktop avenues, overhead water storage, landscaped parks, and verified DTCP (L.P. No. 230/2021/H) & TG RERA (P02400006514) approvals.',
+      'Spanning 7 acres in APR Nagar, Patancheru, Higheria delivers 730 ready-to-move 2 & 3 BHK high-rise apartments across 6 towers (C + G + 10 floors) from 1,150 to 1,710 Sq. Ft., HMDA & TG RERA (P01100003535) approved starting at ₹67 Lakh*.',
+    overviewParagraphs: [
+      'Higheria at APR Nagar, Patancheru is a 7-acre ready-to-move high-rise residential community featuring 730 spacious 2 & 3 BHK apartments distributed across 6 well-ventilated C + G + 10 floor towers.',
+      'With HMDA approval and TG RERA registration (P01100003535), 2 BHK homes range from 1,150 to 1,280 Sq. Ft. and 3 BHK homes span 1,475 to 1,710 Sq. Ft., priced attractively from ₹67 Lakh*.',
+    ],
     highlights: [
-      'DTCP Approved (L.P. No. 230/2021/H) & TG RERA P02400006514 verified layout',
-      'Completed BT roads, street lighting, overhead water tank & park gazebo',
-      'Positioned right beside Telangana’s Bharat Future City & Pharma/AI Skill City zone',
-      'Clear title deeds with bank loan availability for long-term wealth appreciation',
+      '7 Acres gated community · 730 Ready-to-Move Apartments across 6 Towers (C + G + 10)',
+      '2 BHK (1,150 – 1,280 Sq. Ft.) & 3 BHK (1,475 – 1,710 Sq. Ft.)',
+      'HMDA Approved & TG RERA Registered (P01100003535)',
+      'Immediate occupancy in APR Nagar, Patancheru near ORR Exit 3',
+    ],
+    highlightCards: [
+      { title: '7 Acres, 730 Units', detail: '6 Towers (C + G + 10 Floors)', icon: 'area' },
+      { title: 'Ready to Move', detail: 'Zero GST · Immediate Handover', icon: 'approval' },
+      { title: 'TG RERA Approved', detail: 'RERA No: P01100003535', icon: 'rera' },
+      { title: '2 & 3 BHK Homes', detail: '1,150 – 1,710 Sq. Ft.', icon: 'sizes' },
+      { title: 'Starting Price', detail: '₹67 Lakh*', icon: 'price' },
+      { title: 'Full Clubhouse', detail: 'Pool, Gym & Indoor Sports', icon: 'clubhouse' },
+    ],
+    specifications: [
+      { label: 'Property Type', value: 'High-Rise Apartments (2 & 3 BHK)' },
+      { label: 'Total Area', value: '7 Acres (730 Units · 6 Towers)' },
+      { label: 'Elevation', value: 'Cellar + Ground + 10 Floors' },
+      { label: 'Approval Authority', value: 'HMDA' },
+      { label: 'TG RERA Registration', value: 'P01100003535' },
+      { label: 'Size Range', value: '2 BHK: 1,150–1,280 · 3 BHK: 1,475–1,710 Sq. Ft.' },
+      { label: 'Location', value: 'APR Nagar, Patancheru, Hyderabad' },
+      { label: 'Status', value: 'Ready to Move' },
+    ],
+    amenities: [
+      'Resident Clubhouse & Banquet Hall',
+      'Swimming Pool & Fitness Center',
+      'Children’s Play Area & Walking Track',
+      '100% Power Backup for Common Areas & Lifts',
+      'Covered Cellar Parking & EV Points',
+      '24/7 CCTV Surveillance & Gated Entry',
     ],
     connectivity: [
-      { landmark: 'Bharat Future City Hub (Yacharam)', time: '5 Mins' },
-      { landmark: 'Young India Skills University Corridor', time: '12 Mins' },
-      { landmark: 'Sagar Highway (NH-765)', time: '10 Mins' },
-      { landmark: 'ORR Exit 12 & Exit 13', time: '22 Mins' },
+      { landmark: 'Patancheru ORR Exit 3', time: '6 Mins' },
+      { landmark: 'BHEL Township', time: '12 Mins' },
+      { landmark: 'Miyapur Metro Station', time: '20 Mins' },
+      { landmark: 'Financial District', time: '25 Mins' },
     ],
-    extraCharges: [
-      { label: 'East Facing', amount: 300, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: '40 Feet East Facing', amount: 500, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: '40 Feet Road Facing', amount: 300, unit: 'Per Sq.Yd', category: 'road' },
-      { label: 'Any Corner (S/E, S/W, N/W) 33 Ft Road', amount: 500, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: '40 Feet Any Corner (S/E, S/W, N/W)', amount: 700, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: 'North East Facing 33 Ft Road', amount: 750, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: '40 Feet North East Facing', amount: 1000, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: 'Bank Loan', amount: 500, unit: 'Per Sq.Yd', category: 'finance' },
-      { label: 'Corpus Fund', amount: 100, unit: 'Per Sq.Yd', category: 'fund' },
+    neighbourhood: [
+      { landmark: 'ORR Exit 3 (Patancheru)', distance: '6 mins', category: 'Transport' },
+      { landmark: 'Miyapur Metro Station', distance: '20 mins', category: 'Transport' },
+      { landmark: 'BHEL & Patancheru Industrial Belt', distance: '10 mins', category: 'Workplaces' },
+      { landmark: 'Financial District & Gachibowli', distance: '25 mins', category: 'Workplaces' },
+      { landmark: 'GITAM University & International Schools', distance: '12 mins', category: 'Education' },
     ],
-    note: 'Mortgage plots are not for sale.',
-    targetKeyword: 'DTCP & RERA Approved Plots in Hyderabad',
+    mapQuery: 'APR Nagar, Patancheru, Hyderabad, Telangana',
+    extraCharges: [],
+    targetKeyword: 'High-Rise Apartments in Patancheru Hyderabad',
   },
   {
-    id: 'sgd-eon-city',
-    slug: 'sgd-eon-city-bharat-future-city-yacharam',
-    name: 'SGD Eon City',
-    subtitle: 'FCDA & TG RERA Approved Investment Plots',
-    location: 'Bharat Future City, Yacharam, Hyderabad',
-    corridor: 'Bharat Future City',
-    approvalAuthority: 'FCDA',
-    approvalCode: 'FCDA No: 008820/FCDA/00061/SWDL/YCH/2025',
-    reraNumber: 'TG RERA Registered',
-    bankLoan: '50% Bank Loan Available',
-    basicPrice: 11000,
-    plotSizes: '150 – 300 Sq.Yds',
-    roadWidths: '33 ft, 40 ft & 60 ft Wide Roads',
-    heroImage: BRAND_ASSETS.droneGridCenter,
-    brochureImage: '/assets/aistudio/IMG-20261210-WA0009_83a8b0f9.jpg',
+    id: 'eterno-kollur',
+    slug: 'eterno-triplex-villas-patighanpur-kollur',
+    name: 'Eterno',
+    subtitle: 'Ultra-Luxury Ready-to-Move 4 BHK Triplex Villas in Patighanpur, Kollur',
+    category: 'Villas',
+    status: 'Ready to Move',
+    developer: 'APR Group',
+    location: 'Patighanpur, Kollur, Hyderabad',
+    corridor: 'West Hyderabad',
+    approvalAuthority: 'HMDA',
+    approvalCode: 'HMDA Approved Ultra-Luxury Villas',
+    reraNumber: 'TG RERA: P01100006126',
+    bankLoan: 'Approved Bank Loans Available',
+    basicPrice: 0,
+    priceDisplay: '₹3.4 Cr*',
+    priceUnitLabel: 'onwards',
+    totalArea: '10 Acres',
+    totalUnits: '112 Triplex Villas (4 BHK, G+2)',
+    plotSizes: '222 – 266 Sq. Yards · 3,408 – 3,860 Sq. Ft.',
+    roadWidths: 'Wide Boutique Gated Villa Boulevards',
+    heroImage: BRAND_ASSETS.heroAi,
     galleryImages: [
       {
-        src: BRAND_ASSETS.droneGridCenter,
-        caption: 'Top-Down Drone Grid of Plotted Infrastructure',
-        alt: 'SGD Eon City plots in Bharat Future City Yacharam aerial grid',
+        src: BRAND_ASSETS.heroAi,
+        caption: 'Eterno — Exclusive 112 Triplex Villas in Patighanpur, Kollur',
+        alt: 'Eterno ready to move luxury triplex villas Patighanpur Kollur Hyderabad',
       },
       {
-        src: BRAND_ASSETS.droneGridNorth,
-        caption: 'Northern Sector BT Roads & Demarcated Blocks',
-        alt: 'FCDA approved open plots in Hyderabad Yacharam aerial layout',
+        src: BRAND_ASSETS.villaAi,
+        caption: '4 BHK G+2 Triplex Residences with Private Lift & Home Theatre',
+        alt: '4 BHK triplex villa elevation at Eterno Kollur',
       },
       {
-        src: BRAND_ASSETS.droneAmenity,
-        caption: 'Community Park & Water Infrastructure',
-        alt: 'Gated community amenities and water tank in Yacharam Hyderabad',
-      },
-      {
-        src: BRAND_ASSETS.droneOverview,
-        caption: 'Full Township Connectivity & Green Belt',
-        alt: 'Bharat Future City Yacharam open plot venture aerial panorama',
+        src: BRAND_ASSETS.vipLoungeAi,
+        caption: 'Bespoke Clubhouse Lounge & Wellness Facilities',
+        alt: 'Eterno luxury clubhouse interior Hyderabad',
       },
     ],
     summary:
-      'Designed as an accessible early-stage wealth builder in Bharat Future City, SGD Eon City offers FCDA-approved (008820/FCDA/00061/SWDL/YCH/2025) and TG RERA registered plots starting at ₹11,000 per Sq.Yd with 60-feet road frontage options and 50% bank loan support.',
+      'An exclusive low-density 10-acre enclave of just 112 ready-to-move 4 BHK G+2 Triplex Villas (3,408 – 3,860 Sq. Ft. on 222 – 266 Sq. Yard plots) with private lift, home theatre & puja space at Patighanpur, Kollur — TG RERA P01100006126, from ₹3.4 Cr*.',
+    overviewParagraphs: [
+      'Eterno is a boutique 10-acre ready-to-move ultra-luxury villa sanctuary in Patighanpur near Kollur ORR Exit 2, featuring only 112 bespoke 4 BHK G+2 Triplex Villas.',
+      'Spanning 3,408 to 3,860 Sq. Ft. on generous 222 to 266 Sq. Yard plots, every residence includes a private elevator provision, dedicated home theatre room, puja space, and double-height living aesthetics—fully HMDA & TG RERA (P01100006126) approved.',
+    ],
     highlights: [
-      'FCDA Approved (No: 008820/FCDA/00061/SWDL/YCH/2025) & TG RERA registered',
-      'Most competitive entry price in Bharat Future City at ₹11,000 / Sq.Yd',
-      '60-feet wide grand avenue road facing & North-East corner plot options',
-      '50% bank loan availability with transparent zero-hidden-fee pricing',
+      'Boutique 10 Acres · Only 112 Ready-to-Move 4 BHK Triplex Villas (G+2)',
+      '3,408 – 3,860 Sq. Ft. built-up area on 222 – 266 Sq. Yard plots',
+      'Private Lift, Dedicated Home Theatre & Puja Room in every villa',
+      'HMDA & TG RERA Approved (P01100006126) minutes from Kollur ORR Exit 2',
+    ],
+    highlightCards: [
+      { title: '10 Acres, 112 Villas', detail: 'Low-Density Triplex Sanctuary', icon: 'area' },
+      { title: 'Ready to Move', detail: '4 BHK G+2 Triplex Residences', icon: 'approval' },
+      { title: 'TG RERA Approved', detail: 'RERA No: P01100006126', icon: 'rera' },
+      { title: 'Expansive Living', detail: '3,408 – 3,860 Sq. Ft. · 222–266 Sq.Yd', icon: 'sizes' },
+      { title: 'Price', detail: '₹3.4 Cr*', icon: 'price' },
+      { title: 'Private Luxury', detail: 'Private Lift & Home Theatre Space', icon: 'clubhouse' },
+    ],
+    specifications: [
+      { label: 'Property Type', value: '4 BHK Triplex Villas (G+2)' },
+      { label: 'Total Area', value: '10 Acres (112 Villas)' },
+      { label: 'Approval Authority', value: 'HMDA' },
+      { label: 'TG RERA Registration', value: 'P01100006126' },
+      { label: 'Plot Area', value: '222 – 266 Sq. Yards' },
+      { label: 'Built-Up Area', value: '3,408 – 3,860 Sq. Ft.' },
+      { label: 'Location', value: 'Patighanpur, Kollur, Hyderabad' },
+      { label: 'Status', value: 'Ready to Move' },
+    ],
+    amenities: [
+      'Private Lift Provision & Home Theatre Space',
+      'Exclusive Luxury Resident Clubhouse',
+      'Temperature-Controlled Pool & Gym',
+      'Landscaped Zen Gardens & Jogging Loop',
+      'Underground Power, Fibre & Water Grid',
+      '24/7 Tiered Biometric & CCTV Security',
     ],
     connectivity: [
-      { landmark: 'Bharat Future City Core (Yacharam)', time: '6 Mins' },
-      { landmark: 'Proposed Regional Ring Road (RRR)', time: '15 Mins' },
-      { landmark: 'Sagar Road (NH-765)', time: '12 Mins' },
-      { landmark: 'RGIA International Airport', time: '32 Mins' },
+      { landmark: 'Kollur ORR Exit 2', time: '5 Mins' },
+      { landmark: 'Neopolis Kokapet SEZ', time: '14 Mins' },
+      { landmark: 'Financial District & Wipro Circle', time: '18 Mins' },
+      { landmark: 'Gaudium International School', time: '6 Mins' },
     ],
-    extraCharges: [
-      { label: 'East Plot', amount: 200, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: 'Any Corner Plot (S/E, S/W, N/W)', amount: 300, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: 'North East Plot', amount: 450, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: '60 Ft Road Face Plot', amount: 600, unit: 'Per Sq.Yd', category: 'road' },
-      { label: '60 Ft Any Corner Plot (S/E, S/W, N/W)', amount: 700, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: '60 Ft North East Plot', amount: 1000, unit: 'Per Sq.Yd', category: 'facing' },
-      { label: 'Bank Loan (50%)', amount: 500, unit: 'Per Sq.Yd', category: 'finance' },
-      { label: 'Mortgage Plots', amount: 500, unit: 'Per Sq.Yd (or 50%)', category: 'finance' },
-      { label: 'Corpus Fund', amount: 100, unit: 'Per Sq.Yd', category: 'fund' },
+    neighbourhood: [
+      { landmark: 'Kollur ORR Exit 2', distance: '5 mins', category: 'Transport' },
+      { landmark: 'Neopolis Kokapet & Financial District', distance: '15 mins', category: 'Workplaces' },
+      { landmark: 'Gachibowli IT Corridor', distance: '20 mins', category: 'Workplaces' },
+      { landmark: 'The Gaudium & Birla Open Minds Schools', distance: '6 mins', category: 'Education' },
+      { landmark: 'Samashti International School', distance: '8 mins', category: 'Education' },
     ],
-    targetKeyword: 'Plots in Bharat Future City Yacharam',
+    mapQuery: 'Patighanpur, Kollur, Hyderabad, Telangana',
+    extraCharges: [],
+    targetKeyword: 'Luxury Triplex Villas in Kollur Hyderabad',
+  },
+  {
+    id: 'hillside-bachupally',
+    slug: 'hillside-triplex-villas-bachupally',
+    name: 'Hillside',
+    subtitle: 'Ready-to-Move 4 BHK G+2 Triplex Villas in Bachupally, Hyderabad',
+    category: 'Villas',
+    status: 'Ready to Move',
+    developer: 'APR Group',
+    location: 'Bachupally, Hyderabad',
+    corridor: 'West Hyderabad',
+    approvalAuthority: 'HMDA',
+    approvalCode: 'HMDA Approved Gated Triplex Villas',
+    reraNumber: 'TG RERA: P02200005506',
+    bankLoan: 'Approved Bank Loans Available',
+    basicPrice: 0,
+    priceDisplay: '₹3.6 Cr*',
+    priceUnitLabel: 'onwards',
+    totalArea: '16+ Acres',
+    totalUnits: '176 Triplex Villas (4 BHK, G+2)',
+    plotSizes: '200 – 266.66 Sq. Yards · 3,075 – 3,865 Sq. Ft.',
+    roadWidths: 'Grand Landscaped Villa Promenades',
+    heroImage: BRAND_ASSETS.clubhouseAi,
+    galleryImages: [
+      {
+        src: BRAND_ASSETS.clubhouseAi,
+        caption: 'Hillside — 16+ Acre Ready-to-Move 4 BHK Triplex Villa Community',
+        alt: 'Hillside ready to move 4 BHK villas Bachupally Hyderabad',
+      },
+      {
+        src: BRAND_ASSETS.villaAi,
+        caption: 'Contemporary 4 BHK G+2 Architectural Villas (3,075 – 3,865 Sq. Ft.)',
+        alt: 'Luxury villas in Bachupally Hyderabad',
+      },
+      {
+        src: BRAND_ASSETS.twilightPromenadeAi,
+        caption: 'Evening Landscaped Boulevard & Grand Gated Entrance',
+        alt: 'Bachupally gated villa avenue at twilight',
+      },
+    ],
+    summary:
+      'Set across 16+ scenic acres in Bachupally, Hillside presents 176 ready-to-move 4 BHK G+2 Triplex Villas (3,075 – 3,865 Sq. Ft. on 200 – 266.66 Sq. Yard plots) with HMDA & TG RERA (P02200005506) approvals, priced at ₹3.6 Cr*.',
+    overviewParagraphs: [
+      'Hillside is a prestigious 16+ acre ready-to-move villa enclave in Bachupally, Hyderabad, featuring 176 expansive 4 BHK G+2 Triplex Villas spanning 3,075 to 3,865 Sq. Ft. on 200 to 266.66 Sq. Yard plots.',
+      'Fully approved by HMDA and registered under TG RERA (P02200005506), Hillside pairs serene elevated greenery with effortless 10–18 minute commutes to Miyapur Metro, ORR, and Hitech City.',
+    ],
+    highlights: [
+      '16+ Acres scenic gated enclave · 176 Ready-to-Move 4 BHK G+2 Triplex Villas',
+      'Plot sizes 200 – 266.66 Sq. Yards · Built-up area 3,075 – 3,865 Sq. Ft.',
+      'HMDA Approved & TG RERA Registered (P02200005506)',
+      'Prime Bachupally school & ORR hub with immediate handover',
+    ],
+    highlightCards: [
+      { title: '16+ Acres Enclave', detail: '176 Triplex 4 BHK Villas', icon: 'area' },
+      { title: 'Ready to Move', detail: 'Immediate Luxury Possession', icon: 'approval' },
+      { title: 'TG RERA Approved', detail: 'RERA No: P02200005506', icon: 'rera' },
+      { title: 'Generous Scale', detail: '3,075 – 3,865 Sq. Ft. · 200–267 Sq.Yd', icon: 'sizes' },
+      { title: 'Price', detail: '₹3.6 Cr*', icon: 'price' },
+      { title: 'Prime Bachupally', detail: 'Minutes to ORR & Miyapur Metro', icon: 'roads' },
+    ],
+    specifications: [
+      { label: 'Property Type', value: '4 BHK Triplex Villas (G+2)' },
+      { label: 'Total Area', value: '16+ Acres (176 Villas)' },
+      { label: 'Approval Authority', value: 'HMDA' },
+      { label: 'TG RERA Registration', value: 'P02200005506' },
+      { label: 'Plot Area', value: '200 – 266.66 Sq. Yards' },
+      { label: 'Built-Up Area', value: '3,075 – 3,865 Sq. Ft.' },
+      { label: 'Location', value: 'Bachupally, Hyderabad' },
+      { label: 'Status', value: 'Ready to Move' },
+    ],
+    amenities: [
+      'Signature Multi-Storey Clubhouse & Spa',
+      'Resort Swimming Pool & Sun Deck',
+      'Tennis, Basketball & Indoor Badminton Courts',
+      'Elevated Park Trails & Meditation Deck',
+      '100% Power Backup & Underground Services',
+      '24/7 Perimeter Security & Access Control',
+    ],
+    connectivity: [
+      { landmark: 'Outer Ring Road (ORR)', time: '6 Mins' },
+      { landmark: 'Miyapur Metro Station', time: '10 Mins' },
+      { landmark: 'Hitech City IT Hub', time: '18 Mins' },
+      { landmark: 'Oakridge & Silver Oaks Schools', time: '5 Mins' },
+    ],
+    neighbourhood: [
+      { landmark: 'Outer Ring Road (ORR)', distance: '6 mins', category: 'Transport' },
+      { landmark: 'Miyapur Metro Station', distance: '10 mins', category: 'Transport' },
+      { landmark: 'Hitech City & HITEC Corridor', distance: '18 mins', category: 'Workplaces' },
+      { landmark: "Dr. Reddy's & Bachupally Pharma Hub", distance: '5 mins', category: 'Workplaces' },
+      { landmark: 'Silver Oaks & Kennedy High Global School', distance: '5 mins', category: 'Education' },
+      { landmark: 'Myron Mall & Retail Hub', distance: '6 mins', category: 'Entertainment' },
+    ],
+    mapQuery: 'Bachupally, Hyderabad, Telangana',
+    extraCharges: [],
+    targetKeyword: 'Luxury Triplex Villas in Bachupally Hyderabad',
   },
 ];
+
+/**
+ * Complete 10-project Hyderabad portfolio (4 SGD Open Plots + 6 Villas, High-Rise & Commercial Spaces)
+ */
+export const ALL_PROJECTS: ProjectVenture[] = [...PROJECTS, ...EXTENDED_PORTFOLIO];
 
 export const CLIENT_STORIES = [
   {
     name: 'Raghavendra Rao K.',
     role: 'Senior Principal Architect, Financial District IT Corridor',
-    project: 'SGD Elite — Adibatla ORR Exit 12',
+    project: 'SGD Elite — Chinthapallyguda, Ibrahimpatnam (Adibatla)',
     quote:
       'Before choosing SGD Elite, I verified the HMDA LP number (0800/HMDA/SWDL/2025) and TG RERA listing myself. The concrete roads were already laid before registration, and my bank loan cleared in nine working days with zero title queries.',
   },
   {
     name: 'Dr. Madhavi Latha Reddy',
     role: 'Consultant Physician, Banjara Hills',
-    project: 'Elite Future County — Bharat Future City',
+    project: 'Elite Future County — Medipally, Yacharam (Bharat Future City)',
     quote:
       'We wanted two clear-title DTCP plots in Bharat Future City Yacharam for long-term family wealth. Walking on finished blacktop roads and seeing the overhead water tank and gazebo already built gave us complete confidence.',
   },
   {
     name: 'Sandeep & Priya Chary',
     role: 'Aerospace Systems Lead, Adibatla SEZ',
-    project: 'SGD Elevate — Ramdaspally',
+    project: 'SGD Elevate — Ramdaspally, ORR Exit 12',
     quote:
-      'Being six minutes from our Adibatla workplace and four minutes from ORR Exit 12 changed our commute plan completely. Transparent per-sq.yd extra charges meant zero surprises at the registration desk.',
+      'Being ten minutes from our Adibatla workplace and four minutes from ORR Exit 12 changed our commute plan completely. Transparent per-sq.yd extra charges meant zero surprises at the registration desk.',
   },
 ];

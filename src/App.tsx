@@ -8,13 +8,13 @@ import { ChevronUp } from 'lucide-react';
 import { NetworkProvider } from './components/NetworkContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
+import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { AboutPage } from './pages/AboutPage';
 import { BlogPage } from './pages/BlogPage';
 import { ContactPage } from './pages/ContactPage';
-import { PROJECTS, type ProjectVenture } from './data/properties';
+import { ALL_PROJECTS, type ProjectVenture } from './data/properties';
 import type { PrefillInquiry } from './components/LeadCaptureForm';
 import { applyPageSeo, type RoutePath } from './utils/seo';
 
@@ -24,6 +24,13 @@ function normalizePath(pathname: string): RoutePath {
   if (pathname.startsWith('/blog')) return '/blog';
   if (pathname.startsWith('/contact')) return '/contact';
   return '/';
+}
+
+function readProjectFromPathname(pathname: string): ProjectVenture | null {
+  if (!pathname.startsWith('/projects/')) return null;
+  const slug = decodeURIComponent(pathname.replace('/projects/', '').replace(/\/+$/, ''));
+  if (!slug) return null;
+  return ALL_PROJECTS.find((p) => p.slug === slug || p.id === slug) || null;
 }
 
 function readInitialArticleSlug(): string | null {
@@ -36,8 +43,10 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState<RoutePath>(() =>
     typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
   );
+  const [activeProject, setActiveProject] = useState<ProjectVenture | null>(() =>
+    typeof window !== 'undefined' ? readProjectFromPathname(window.location.pathname) : null
+  );
   const [isRouteTransitioning, setIsRouteTransitioning] = useState(false);
-  const [inspectedProject, setInspectedProject] = useState<ProjectVenture | null>(null);
   const [inquiryPrefill, setInquiryPrefill] = useState<PrefillInquiry | undefined>(undefined);
   const [blogInitialSlug, setBlogInitialSlug] = useState<string | null>(() =>
     readInitialArticleSlug()
@@ -46,7 +55,9 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
+      const nextPath = normalizePath(window.location.pathname);
+      setCurrentPath(nextPath);
+      setActiveProject(readProjectFromPathname(window.location.pathname));
       setBlogInitialSlug(readInitialArticleSlug());
     };
     window.addEventListener('popstate', handlePopState);
@@ -65,22 +76,65 @@ export default function App() {
     return () => {
       window.removeEventListener('scroll', onScroll);
     };
-  }, [currentPath, blogInitialSlug]);
+  }, [currentPath, activeProject?.id, blogInitialSlug]);
 
   useEffect(() => {
+    if (currentPath === '/projects' && activeProject) {
+      applyPageSeo(
+        '/projects',
+        `${activeProject.name} — ${activeProject.location} | SGD Prime Properties`,
+        activeProject.summary,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'RealEstateListing',
+          name: activeProject.name,
+          description: activeProject.summary,
+          url: typeof window !== 'undefined' ? window.location.href : '',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: activeProject.location,
+            addressRegion: 'Telangana',
+            addressCountry: 'IN',
+          },
+        }
+      );
+      return;
+    }
+
     if (currentPath !== '/blog' || !blogInitialSlug) {
       applyPageSeo(currentPath);
     }
-  }, [currentPath, blogInitialSlug]);
+  }, [currentPath, activeProject, blogInitialSlug]);
+
+  const openProjectPage = useCallback((project: ProjectVenture) => {
+    setIsRouteTransitioning(true);
+    setCurrentPath('/projects');
+    setActiveProject(project);
+    setBlogInitialSlug(null);
+
+    const targetUrl = `/projects/${encodeURIComponent(project.slug)}`;
+    if (typeof window !== 'undefined' && window.location.pathname !== targetUrl) {
+      window.history.pushState({}, '', targetUrl);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    window.setTimeout(() => {
+      setIsRouteTransitioning(false);
+    }, 180);
+  }, []);
 
   const navigate = useCallback((path: RoutePath, preselectProjectId?: string) => {
-    if (preselectProjectId) {
-      const matched = PROJECTS.find((p) => p.id === preselectProjectId);
-      if (matched && path === '/projects') {
-        setInspectedProject(matched);
+    if (preselectProjectId && path === '/projects') {
+      const matched = ALL_PROJECTS.find(
+        (p) => p.id === preselectProjectId || p.slug === preselectProjectId
+      );
+      if (matched) {
+        openProjectPage(matched);
+        return;
       }
     }
 
+    setActiveProject(null);
     if (path !== '/blog') {
       setBlogInitialSlug(null);
     }
@@ -96,7 +150,7 @@ export default function App() {
     window.setTimeout(() => {
       setIsRouteTransitioning(false);
     }, 180);
-  }, []);
+  }, [openProjectPage]);
 
   const handleLockQuote = useCallback(
     (projectName: string, plotSummary: string) => {
@@ -106,21 +160,19 @@ export default function App() {
     [navigate]
   );
 
-  const handleOpenArticle = useCallback(
-    (slug: string) => {
-      setBlogInitialSlug(slug);
-      setIsRouteTransitioning(true);
-      setCurrentPath('/blog');
-      if (typeof window !== 'undefined') {
-        window.history.pushState({}, '', `/blog?article=${encodeURIComponent(slug)}`);
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      window.setTimeout(() => {
-        setIsRouteTransitioning(false);
-      }, 180);
-    },
-    []
-  );
+  const handleOpenArticle = useCallback((slug: string) => {
+    setActiveProject(null);
+    setBlogInitialSlug(slug);
+    setIsRouteTransitioning(true);
+    setCurrentPath('/blog');
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', `/blog?article=${encodeURIComponent(slug)}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.setTimeout(() => {
+      setIsRouteTransitioning(false);
+    }, 180);
+  }, []);
 
   return (
     <NetworkProvider>
@@ -135,17 +187,26 @@ export default function App() {
           {currentPath === '/' && (
             <HomePage
               onNavigate={navigate}
-              onInspectProject={setInspectedProject}
+              onInspectProject={openProjectPage}
               onLockQuote={handleLockQuote}
               onOpenArticle={handleOpenArticle}
               prefill={inquiryPrefill}
             />
           )}
 
-          {currentPath === '/projects' && (
+          {currentPath === '/projects' && !activeProject && (
             <ProjectsPage
-              onInspectProject={setInspectedProject}
+              onInspectProject={openProjectPage}
               onLockQuote={handleLockQuote}
+            />
+          )}
+
+          {currentPath === '/projects' && activeProject && (
+            <ProjectDetailPage
+              project={activeProject}
+              onBackToProjects={() => navigate('/projects')}
+              onSelectProject={openProjectPage}
+              onBookVisit={handleLockQuote}
             />
           )}
 
@@ -160,7 +221,7 @@ export default function App() {
                   window.history.replaceState({}, '', '/blog');
                 }
               }}
-              onInspectProject={setInspectedProject}
+              onInspectProject={openProjectPage}
               onLockQuote={handleLockQuote}
             />
           )}
@@ -183,12 +244,6 @@ export default function App() {
         >
           <ChevronUp className="h-5 w-5" />
         </button>
-
-        <ProjectDetailModal
-          project={inspectedProject}
-          onClose={() => setInspectedProject(null)}
-          onBookVisit={handleLockQuote}
-        />
       </div>
     </NetworkProvider>
   );

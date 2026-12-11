@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, FileText, ShieldCheck, Landmark, Check } from 'luci
 import {
   BRAND_ASSETS,
   PROJECTS,
+  EXTENDED_PORTFOLIO,
   CLIENT_STORIES,
   type ProjectVenture,
 } from '../data/properties';
@@ -146,8 +147,8 @@ export function HomePage({
         <div className="relative z-10 border-t border-[#E5C170]/30 bg-[#0B1F42]/85 backdrop-blur-md">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/15">
             {[
-              { value: '₹11,000 – ₹29,000', label: 'Direct Developer Price / Sq.Yd' },
-              { value: '4 Signature Estates', label: 'Adibatla · Ramdaspally · Yacharam' },
+              { value: '₹11,000 – ₹29,000', label: 'Open Plots Price / Sq.Yd' },
+              { value: '10 Verified Projects', label: 'Plots · Villas · Apartments · Mall' },
               { value: 'HMDA · DTCP · FCDA', label: 'Verified LP & TG RERA Numbers' },
               { value: '5 – 22 Mins', label: 'ORR Exit 12, TCS SEZ & RGIA Airport' },
             ].map((stat) => (
@@ -186,7 +187,7 @@ export function HomePage({
               onClick={() => onNavigate('/projects')}
               className="inline-flex items-center gap-2 text-sm font-bold text-[#0E2754] hover:text-[#9C7228] transition-colors whitespace-nowrap self-start md:self-auto cursor-pointer"
             >
-              Compare All 4 Estates
+              View All 10 Hyderabad Projects
               <ArrowRight className="h-4 w-4 text-[#C89B3C]" />
             </button>
           </div>
@@ -258,14 +259,14 @@ export function HomePage({
                       className="inline-flex items-center gap-2 min-h-[40px] text-xs font-bold text-[#0E2754] hover:text-[#9C7228] transition-colors whitespace-nowrap cursor-pointer"
                     >
                       <FileText className="h-4 w-4 text-[#C89B3C]" />
-                      Official Price Sheet &amp; Gallery
+                      Details, Connectivity &amp; Map
                     </button>
                     <button
                       type="button"
                       onClick={() =>
                         onLockQuote(
                           project.name,
-                          `Requesting layout map and private site visit for ${project.name} (${project.location}) at ₹${project.basicPrice.toLocaleString('en-IN')}/Sq.Yd.`
+                          `Requesting layout map and private site visit for ${project.name} (${project.location}) at ${project.priceDisplay} ${project.priceUnitLabel}.`
                         )
                       }
                       className="gold-sheen-btn min-h-[42px] px-5 py-2.5 text-[#0B1F42] text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer shadow-sm"
@@ -276,6 +277,77 @@ export function HomePage({
                 </div>
               </motion.article>
             ))}
+          </div>
+
+          {/* Curated Villas, High-Rise Apartments & Commercial Spaces Strip */}
+          <div className="pt-8 border-t border-[#E6DCC7] space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold tracking-wider text-[#9C7228]">
+                  Expanded Hyderabad Portfolio
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#0E2754] mt-1">
+                  Luxury Villas, High-Rise Apartments &amp; Commercial Spaces
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('/projects')}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E2754] hover:text-[#9C7228] transition-colors self-start sm:self-auto cursor-pointer"
+              >
+                Search &amp; Filter All Categories
+                <ArrowRight className="h-3.5 w-3.5 text-[#C89B3C]" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {EXTENDED_PORTFOLIO.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onInspectProject(item)}
+                  className="group pearl-card rounded-xl overflow-hidden text-left flex flex-col cursor-pointer"
+                >
+                  <div className="relative overflow-hidden">
+                    <SmartImage
+                      src={item.heroImage}
+                      alt={`${item.name} — ${item.location}`}
+                      aspectClass="aspect-[16/10]"
+                      className="group-hover:scale-[1.04] transition-transform duration-500"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0B1F42]/92 text-[10px] font-bold text-[#F4DFAA] border border-[#E5C170]/40">
+                      {item.status}
+                    </span>
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1.5">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#9C7228]">
+                        {item.category}
+                      </div>
+                      <h4 className="font-display text-xl font-semibold text-[#0E2754] group-hover:text-[#9C7228] transition-colors">
+                        {item.name}
+                      </h4>
+                      <p className="text-xs text-slate-600 flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-[#C89B3C] shrink-0" />
+                        <span className="truncate">{item.location}</span>
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-[#EFE7D8] flex items-center justify-between gap-2">
+                      <span className="font-mono text-sm font-bold tabular-nums text-[#0E2754]">
+                        {item.priceDisplay}{' '}
+                        <span className="text-[11px] font-sans font-normal text-slate-500">
+                          {item.priceUnitLabel}
+                        </span>
+                      </span>
+                      <span className="text-xs font-bold text-[#9C7228] inline-flex items-center gap-1">
+                        View Details
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -16,8 +16,9 @@ export function getPageSeoConfig(path: RoutePath, extraTitle?: string, extraDesc
   switch (path) {
     case '/projects':
       return {
-        title: 'HMDA, DTCP & FCDA Open Plots in Hyderabad | SGD Prime Properties',
+        title: extraTitle || 'HMDA, DTCP & FCDA Open Plots in Hyderabad | SGD Prime Properties',
         description:
+          extraDesc ||
           'Compare SGD Elite Adibatla (₹29,000), SGD Elevate ORR Exit 12 (₹21,000), Elite Future County (₹16,000), and SGD Eon City (₹11,000) per Sq.Yd.',
         keywords:
           'HMDA Approved Plots in Adibatla, Plots in Bharat Future City Yacharam, Luxury Gated Community Plots near ORR Exit 12, DTCP & RERA Approved Plots in Hyderabad',

@@ -133,9 +133,9 @@ export function ContactPage({ prefill }: ContactPageProps) {
               <div className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 text-[#F1D99F] mt-1 shrink-0" />
                 <div>
-                  <div className="font-semibold text-white">Primary Site Corridors</div>
+                  <div className="font-semibold text-white">Primary Site Locations</div>
                   <p className="text-xs leading-relaxed text-slate-300">
-                    Adibatla (GHMC), Sagar Road, ORR Exit 12 · Ramdaspally Bongulooru · Bharat Future City, Yacharam, Hyderabad
+                    Chinthapallyguda, Ibrahimpatnam (Adibatla) · Ramdaspally, ORR Exit 12 · Kothapalli &amp; Medipally, Yacharam (Bharat Future City) · Bachupally, Kollur &amp; Patancheru
                   </p>
                 </div>
               </div>

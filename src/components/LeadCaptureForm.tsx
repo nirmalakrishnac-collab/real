@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CheckCircle2, AlertCircle, Send, Loader2, ShieldCheck } from 'lucide-react';
-import { PROJECTS } from '../data/properties';
+import { PROJECTS, EXTENDED_PORTFOLIO } from '../data/properties';
 import { useNetwork } from './NetworkContext';
 
 export interface PrefillInquiry {
@@ -307,13 +307,22 @@ export function LeadCaptureForm({
               onChange={(e) => setSelectedProject(e.target.value)}
               className={`${inputBase} ${inputNormalBorder}`}
             >
-              {PROJECTS.map((p) => (
-                <option key={p.id} value={p.name} className={optionClass}>
-                  {p.name} — ₹{p.basicPrice.toLocaleString('en-IN')}/Sq.Yd ({p.approvalAuthority})
-                </option>
-              ))}
-              <option value="Compare All 4 Hyderabad Ventures" className={optionClass}>
-                Compare All 4 Hyderabad Ventures
+              <optgroup label="SGD Open Plots (Adibatla & Bharat Future City)" className={optionClass}>
+                {PROJECTS.map((p) => (
+                  <option key={p.id} value={p.name} className={optionClass}>
+                    {p.name} — {p.priceDisplay} {p.priceUnitLabel} ({p.location})
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Villas, High-Rise Apartments & Commercial Spaces" className={optionClass}>
+                {EXTENDED_PORTFOLIO.map((p) => (
+                  <option key={p.id} value={p.name} className={optionClass}>
+                    {p.name} — {p.priceDisplay} {p.priceUnitLabel} ({p.category} · {p.location})
+                  </option>
+                ))}
+              </optgroup>
+              <option value="Compare All Hyderabad Projects" className={optionClass}>
+                Compare All Hyderabad Projects
               </option>
             </select>
           </div>
