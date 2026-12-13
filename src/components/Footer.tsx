@@ -104,7 +104,7 @@ export function Footer({ onNavigate }: FooterProps) {
             © {new Date().getFullYear()} SGD Prime Properties · SGD Developers Hyderabad. All rights reserved.
           </p>
           <p className="font-mono text-[11px] tabular-nums text-slate-400">
-            TG RERA: P02400010237 (SGD Elite) · P02400006514 (Elite Future County) · FCDA 008820/2025 (SGD Eon City)
+            TG RERA: P02400010237 (SGD Elite) · P02400011129 (SGD Eon City) · P02400006514 (Elite Future County)
           </p>
         </div>
         <p className="mt-4 text-[11px] leading-relaxed text-slate-500">

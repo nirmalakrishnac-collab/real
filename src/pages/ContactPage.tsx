@@ -127,7 +127,7 @@ export function ContactPage({ prefill }: ContactPageProps) {
                 <div>
                   <div className="font-semibold text-white">Primary Site Locations</div>
                   <p className="text-xs leading-relaxed text-slate-300">
-                    Chinthapallyguda, Ibrahimpatnam (Adibatla) · Ramdaspally, ORR Exit 12 · Kothapalli &amp; Medipally, Yacharam (Bharat Future City) · Bachupally, Kollur &amp; Patancheru
+                    Chinthapallyguda, Ibrahimpatnam (Adibatla) · Ramdaspally, ORR Exit 12 · Kothapalli &amp; Medipally, Yacharam (Bharat Future City)
                   </p>
                 </div>
               </div>
@@ -158,7 +158,7 @@ export function ContactPage({ prefill }: ContactPageProps) {
                 <div>
                   <div className="font-semibold text-white">Verified Registrations</div>
                   <p className="text-xs font-mono tabular-nums text-[#F1D99F] font-semibold">
-                    TG RERA P02400010237 · P02400006514 · FCDA 008820/2025
+                    TG RERA P02400010237 · P02400011129 · P02400006514 · FCDA 008820/2025
                   </p>
                 </div>
               </div>

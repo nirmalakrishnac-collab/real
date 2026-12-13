@@ -4,9 +4,7 @@ import { MapPin, Check, ArrowRight, Eye, Search, X } from 'lucide-react';
 import {
   BRAND_ASSETS,
   PROJECTS,
-  ALL_PROJECTS,
   type ProjectVenture,
-  type PropertyCategory,
 } from '../data/properties';
 import { SmartImage } from '../components/SmartImage';
 import { PlotCostCalculator } from '../components/PlotCostCalculator';
@@ -16,59 +14,72 @@ interface ProjectsPageProps {
   onLockQuote: (projectName: string, summary: string) => void;
 }
 
-type CategoryFilter = 'All' | PropertyCategory;
+type PlotFilter =
+  | 'All Open Plots'
+  | 'ORR Exit 12 · Adibatla'
+  | 'Bharat Future City'
+  | 'HMDA Approved'
+  | 'DTCP & FCDA';
 
-const CATEGORY_TABS: CategoryFilter[] = [
-  'All',
-  'Open Plots',
-  'Villas',
-  'High-Rise Apartments',
-  'Commercial Spaces',
+const PLOT_FILTER_TABS: PlotFilter[] = [
+  'All Open Plots',
+  'ORR Exit 12 · Adibatla',
+  'Bharat Future City',
+  'HMDA Approved',
+  'DTCP & FCDA',
 ];
 
+function matchesPlotFilter(p: ProjectVenture, filter: PlotFilter): boolean {
+  switch (filter) {
+    case 'ORR Exit 12 · Adibatla':
+      return p.corridor === 'ORR Exit 12';
+    case 'Bharat Future City':
+      return p.corridor === 'Bharat Future City';
+    case 'HMDA Approved':
+      return p.approvalAuthority === 'HMDA';
+    case 'DTCP & FCDA':
+      return p.approvalAuthority === 'DTCP' || p.approvalAuthority === 'FCDA';
+    case 'All Open Plots':
+    default:
+      return true;
+  }
+}
+
 export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProps) {
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
+  const [activeFilter, setActiveFilter] = useState<PlotFilter>('All Open Plots');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<CategoryFilter, number> = {
-      All: ALL_PROJECTS.length,
-      'Open Plots': 0,
-      Villas: 0,
-      'High-Rise Apartments': 0,
-      'Commercial Spaces': 0,
-    };
-    ALL_PROJECTS.forEach((p) => {
-      counts[p.category] += 1;
+  const filterCounts = useMemo(() => {
+    const counts = {} as Record<PlotFilter, number>;
+    PLOT_FILTER_TABS.forEach((tab) => {
+      counts[tab] = PROJECTS.filter((p) => matchesPlotFilter(p, tab)).length;
     });
     return counts;
   }, []);
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return ALL_PROJECTS.filter((p) => {
-      const matchesCategory = activeCategory === 'All' || p.category === activeCategory;
-      if (!matchesCategory) return false;
+    return PROJECTS.filter((p) => {
+      if (!matchesPlotFilter(p, activeFilter)) return false;
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
         p.location.toLowerCase().includes(q) ||
         p.corridor.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
         p.approvalAuthority.toLowerCase().includes(q) ||
         p.reraNumber.toLowerCase().includes(q)
       );
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeFilter, searchQuery]);
 
   return (
     <div className="luxury-sapphire-band text-white">
-      {/* Cinematic Royal Sapphire Banner with Live Project & Location Search */}
+      {/* Cinematic Royal Sapphire Banner with Live Open Plots Search */}
       <section className="relative overflow-hidden border-b border-[#E5C170]/25">
         <div className="absolute inset-0">
           <SmartImage
             src={BRAND_ASSETS.twilightPromenadeAi}
-            alt="Luxury twilight villa promenade representing Hyderabad open plots, villas, apartments and commercial spaces"
+            alt="Luxury twilight villa promenade representing HMDA, DTCP and FCDA approved open plots in Hyderabad"
             priority
             containerClassName="w-full h-full"
             className="w-full h-full object-cover opacity-35"
@@ -78,18 +89,18 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-6">
           <div className="text-xs font-bold tracking-wider text-[#F4DFAA]">
-            Our Projects · Hyderabad Verified Portfolio
+            SGD Developers · Approved Open Plots Portfolio
           </div>
           <h1 className="font-display text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.08] text-white max-w-4xl">
-            All Projects — Open Plots, Villas, Apartments &amp; Commercial Spaces
+            HMDA, DTCP &amp; FCDA Approved Open Plots in Hyderabad
           </h1>
           <p className="text-sm sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
-            Explore our complete Hyderabad catalog—featuring{' '}
-            <strong className="font-bold text-white">HMDA approved plots in Adibatla</strong> (Chinthapallyguda &amp; Ramdaspally),{' '}
-            <strong className="font-bold text-white">plots in Bharat Future City Yacharam</strong> (Kothapalli &amp; Medipally), plus curated ready-to-move villas, high-rise apartments, and commercial destinations across Bachupally, Kollur, Patancheru &amp; ORR Exit 12.
+            Explore clear-title gated community open plots by SGD Developers—featuring{' '}
+            <strong className="font-bold text-white">HMDA approved plots in Adibatla</strong> (Chinthapallyguda &amp; Ramdaspally near ORR Exit 12) and{' '}
+            <strong className="font-bold text-white">plots in Bharat Future City Yacharam</strong> (Kothapalli &amp; Medipally) with bank loan eligibility.
           </p>
 
-          {/* Search by project name or location */}
+          {/* Search by project name, location or approval */}
           <div className="max-w-xl pt-1">
             <div className="relative flex items-center">
               <Search className="h-4 w-4 text-[#F4DFAA] absolute left-4 pointer-events-none" />
@@ -97,8 +108,8 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by project name or location (e.g. Adibatla, Yacharam, Bachupally, Kollur)..."
-                aria-label="Search by project name or location"
+                placeholder="Search open plots by name, location, or approval (e.g. Adibatla, Yacharam, HMDA, FCDA)..."
+                aria-label="Search open plots by project name or location"
                 className="w-full pl-11 pr-10 py-3.5 rounded-xl bg-[#0A1D3E]/95 border border-[#E5C170]/35 text-sm text-white placeholder:text-slate-400 focus:border-[#F4DFAA] focus:bg-[#0E2754] transition-colors"
               />
               {searchQuery && (
@@ -116,62 +127,62 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
         </div>
       </section>
 
-      {/* Main Royal Sapphire Portfolio Catalog */}
+      {/* Main Royal Sapphire Open Plots Catalog */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-        {/* Category Filter Tabs */}
+        {/* Corridor & Approval Filter Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#E5C170]/20">
           <div
             role="tablist"
-            aria-label="Filter Hyderabad properties by category"
+            aria-label="Filter open plots by corridor or approval"
             className="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-[#0C2147]/90 border border-[#E5C170]/25 rounded-xl"
           >
-            {CATEGORY_TABS.map((cat) => {
-              const active = activeCategory === cat;
+            {PLOT_FILTER_TABS.map((tab) => {
+              const active = activeFilter === tab;
               return (
                 <button
-                  key={cat}
+                  key={tab}
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => setActiveFilter(tab)}
                   className={`px-4 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                     active
                       ? 'gold-sheen-btn text-[#081630] shadow-sm'
                       : 'text-slate-200 hover:text-[#F4DFAA]'
                   }`}
                 >
-                  {cat} ({categoryCounts[cat]})
+                  {tab} ({filterCounts[tab]})
                 </button>
               );
             })}
           </div>
           <p className="text-xs font-mono tabular-nums text-slate-200">
             <strong className="text-[#F4DFAA]">{filteredProjects.length}</strong>{' '}
-            {filteredProjects.length === 1 ? 'project' : 'projects'} found
+            {filteredProjects.length === 1 ? 'open plot estate' : 'open plot estates'} found
           </p>
         </div>
 
         {/* Empty Search State */}
         {filteredProjects.length === 0 ? (
           <div className="sapphire-card rounded-2xl p-10 text-center space-y-4">
-            <p className="font-display text-2xl text-white">No matching Hyderabad projects found</p>
+            <p className="font-display text-2xl text-white">No matching open plots found</p>
             <p className="text-sm text-slate-300">
-              Try clearing your search or switching back to All Projects to view all 10 verified listings.
+              Try clearing your search or switching back to All Open Plots to view all verified estates.
             </p>
             <button
               type="button"
               onClick={() => {
-                setActiveCategory('All');
+                setActiveFilter('All Open Plots');
                 setSearchQuery('');
               }}
               className="gold-sheen-btn px-6 py-2.5 text-xs font-bold text-[#081630] rounded-lg cursor-pointer"
             >
-              Show All Projects
+              Show All Open Plots
             </button>
           </div>
         ) : (
-          /* Luxury Royal Sapphire Portfolio Grid */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          /* Luxury Royal Sapphire 2-Column Open Plots Grid */
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {filteredProjects.map((project, index) => (
               <motion.article
                 key={project.id}
@@ -195,7 +206,7 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
                     src={project.heroImage}
                     alt={`${project.name} — ${project.location}`}
                     aspectClass="aspect-[16/10]"
-                    priority={index < 3}
+                    priority={index < 2}
                     className="group-hover:scale-[1.04] transition-transform duration-600 ease-out"
                   />
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
@@ -214,7 +225,7 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
                   </div>
                 </button>
 
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2 text-[11px]">
                       <span className="font-bold uppercase tracking-wider text-[#F4DFAA]">
@@ -224,7 +235,7 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
                     </div>
 
                     <div>
-                      <h2 className="font-display text-2xl font-semibold text-white group-hover:text-[#F4DFAA] transition-colors">
+                      <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white group-hover:text-[#F4DFAA] transition-colors">
                         {project.name}
                       </h2>
                       <p className="mt-1 text-xs text-slate-200 flex items-start gap-1.5">
@@ -233,7 +244,7 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
                       </p>
                     </div>
 
-                    <div className="font-mono text-xl font-bold tabular-nums text-[#F4DFAA]">
+                    <div className="font-mono text-xl sm:text-2xl font-bold tabular-nums text-[#F4DFAA]">
                       {project.priceDisplay}{' '}
                       <span className="text-xs font-sans font-normal text-slate-300">
                         {project.priceUnitLabel}
@@ -272,7 +283,7 @@ export function ProjectsPage({ onInspectProject, onLockQuote }: ProjectsPageProp
                           `Booking a private site visit for ${project.name} (${project.location}) — ${project.priceDisplay} ${project.priceUnitLabel}.`
                         )
                       }
-                      className="gold-sheen-btn inline-flex items-center gap-1.5 px-3.5 py-2 text-[#081630] text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer"
+                      className="gold-sheen-btn inline-flex items-center gap-1.5 px-4 py-2 text-[#081630] text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer"
                     >
                       Book Visit
                     </button>
